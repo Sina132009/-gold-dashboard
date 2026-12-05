@@ -1,1 +1,46 @@
-{"prices": {"usd": 266710.0, "usdt": 271987.0, "eur": 296930.0, "g18": 25053100.0, "g24": 33403800.0, "emami": 253965000.0, "bahar": 247045000.0, "half": 133190000.0, "quarter": 72490000.0, "btc": 71742.7, "oil": 81.73}, "updated_at": 1794556957205}
+{
+  "changes": {
+    "coin_bahar": 0.0,
+    "coin_full": 0.0,
+    "coin_gerami": 0.0,
+    "coin_half": 0.0,
+    "coin_quarter": 0.0,
+    "gram18": 1.2,
+    "gram21": 1.2,
+    "gram24": 1.2,
+    "mazaneh": 1.2,
+    "mazaneh_global": 0.0,
+    "ounce": 0.81,
+    "usd": 0.0,
+    "usdt": 1.04
+  },
+  "coin_bahar": 261000000.0,
+  "coin_full": 267200000.0,
+  "coin_gerami": 38000000.0,
+  "coin_half": 140625000.0,
+  "coin_quarter": 76050000.0,
+  "gram18": 26461286.0,
+  "gram21": 30871501.0,
+  "gram24": 35281715.0,
+  "mazaneh": 114625000.0,
+  "mazaneh_global": 118672845.0,
+  "ounce": 3794.92,
+  "prices": {
+    "coin_bahar": 261000000.0,
+    "coin_full": 267200000.0,
+    "coin_gerami": 38000000.0,
+    "coin_half": 140625000.0,
+    "coin_quarter": 76050000.0,
+    "gram18": 26461286.0,
+    "gram21": 30871501.0,
+    "gram24": 35281715.0,
+    "mazaneh": 114625000.0,
+    "mazaneh_global": 118672845.0,
+    "ounce": 3794.92,
+    "usd": 299400.0,
+    "usdt": 302514.0
+  },
+  "updated_at": "2026-12-05T07:21:42Z",
+  "usd": 299400.0,
+  "usdt": 302514.0
+}
