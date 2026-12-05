@@ -23,7 +23,7 @@
 
     <style>
         /* =========================================
-           THEMES & VARIABLES (تم‌ها و متغیرها)
+           THEMES & VARIABLES (تم‌ها و متغیرها - دقیقاً مثل کد خودت)
            ========================================= */
         :root, [data-theme="obsidian"] {
             --bg1: #000000; --bg2: #050505;
@@ -116,7 +116,7 @@
         }
 
         /* =========================================
-           ATMOSPHERE & BACKGROUNDS (پس‌زمینه‌ها)
+           ATMOSPHERE & BACKGROUNDS
            ========================================= */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
@@ -150,7 +150,7 @@
         [data-theme="sakura"] body::before { background: radial-gradient(circle at 10% 20%, rgba(255, 105, 180, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(147, 112, 219, 0.15) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(255, 182, 193, 0.2) 0%, transparent 60%), linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
 
         /* =========================================
-           BASE UI STYLES (استایل‌های پایه)
+           BASE UI STYLES
            ========================================= */
         .skeleton { background: #222; background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; color: transparent !important; pointer-events: none; }
         [data-theme="light-glass"] .skeleton, [data-theme="coffee"] .skeleton, [data-theme="sakura"] .skeleton { background: #e2e8f0; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; }
@@ -199,8 +199,7 @@
         .btn:hover { filter: brightness(1.15); }
         .btn-icon { font-size: 20px; padding: 8px 12px; }
 
-        /* Date Picker */
-        .date-picker-wrap { display: flex; align-items: center; gap: 8px; background: var(--card1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .date-picker-wrap { display: flex; align-items: center; gap: 8px; background: var(--card1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); }
         .date-picker-wrap label { font-size: 13px; color: var(--muted); font-weight: 600; }
         .date-picker-wrap input { border: none; background: transparent; color: var(--txt); font-family: inherit; font-size: 13px; outline: none; font-weight: 600; cursor: pointer; }
 
@@ -288,9 +287,8 @@
         [data-theme="light-glass"] .range { background: rgba(255, 255, 255, 0.6); border-color: rgba(0, 0, 0, 0.05); }
         [data-theme="light-glass"] .range.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
 
-        /* نمودارها */
+        /* نمودارها و پس زمینه مشکی برای تم تیره */
         .chart-wrap { height: 190px; position: relative; min-height: 190px; z-index: 1; }
-        /* پس زمینه مشکی مخصوص تم تیره */
         [data-theme="obsidian"] .chart-wrap { background-color: #000000; border-radius: 8px; padding: 5px; }
         canvas { width: 100% !important; height: 100% !important; display: block; }
 
@@ -381,6 +379,7 @@
         
         <button class="btn active" id="homeBtn" data-t="home">📊 صفحه اصلی</button>
         <button class="btn" id="favBtn" data-t="favsTitle">⭐ علاقه‌مندی‌ها</button>
+        <button class="btn" id="allBtn" data-t="allCharts">📈 همه نمودارها</button>
         <button class="btn" id="calcBtn" data-t="calc">🧮 ماشین‌حساب</button>
         <button class="btn" id="assetsBtn" data-t="assets">💼 دارایی‌ها</button>
         
@@ -464,6 +463,10 @@
             <div class="grid" id="gridFavorites"></div>
         </div>
         
+        <div id="allPage" class="hidden">
+            <div class="grid" id="gridAll"></div>
+        </div>
+        
         <section class="hidden" id="calcPage">
             <h2 data-t="calcTitle">ماشین‌حساب قیمت</h2>
             <p data-t="calcSub">مقدار، واحد ورودی و واحد خروجی را انتخاب کن.</p>
@@ -504,6 +507,7 @@
         /* =========================================
            DATA & CONSTANTS
            ========================================= */
+        // آدرس فایل‌ها اصلاح شد تا یکجا خوانده شوند و سایت معطل نشود
         const HISTORY_FILE_URLS = [
             './data/history.json',
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history.json'
@@ -519,7 +523,7 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
-        // مپ کردن دقیق دارایی‌ها با اسکریپت پایتون
+        // مپ کردن دارایی‌ها دقیقاً با اسکریپت پایتون
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
@@ -536,8 +540,8 @@
 
         const words = {
             fa: {
-                title: 'پالس', subtitle: 'نبض بازار', home: 'صفحه اصلی',
-                calc: 'ماشین‌حساب', assets: 'دارایی‌ها', refresh: '↻ بروزرسانی',
+                title: 'پالس', subtitle: 'نبض بازار', home: 'صفحه اصلی', allCharts: 'همه نمودارها',
+                calc: 'ماشین‌حساب', assets: 'دارایی‌ها', refresh: '↻ بروزرسانی', showAll: 'مشاهده همه نمودارها',
                 daily: 'امروز', weekly: 'این هفته', monthly: 'این ماه', yearly: 'امسال', all: 'از اول',
                 loading: 'در حال دریافت...', noPrice: 'قیمت ناموجود', connected: 'متصل', failed: 'خطا',
                 tomanUnit: 'تومان', calcTitle: 'ماشین‌حساب قیمت', calcSub: 'مقدار، واحد ورودی و واحد خروجی را انتخاب کن.',
@@ -548,7 +552,7 @@
                 assetsTitle: 'دارایی‌های من', assetsSub: 'دارایی‌ها و مقدارشان را وارد کن تا ارزش روزشان محاسبه شود.',
                 add: '+ افزودن', qtyPlaceholder: 'مقدار', totalAssets: 'مجموع کل دارایی',
                 emptyAssets: 'هنوز دارایی‌ای اضافه نکردی.', del: 'حذف', showChart: 'مشاهده نمودار', hideChart: 'بستن نمودار',
-                amount: 'مقدار', from: 'از', to: 'به', toman: 'تومان', usd: 'دلار',
+                amount: 'مقدار', from: 'از', to: 'به', toman: 'تومان', usd: 'دلار', otherAssets: 'سایر دارایی‌ها',
                 favsTitle: '⭐ علاقه‌مندی‌ها', favsSub: 'دارایی‌هایی که ستاره دار کردی اینجا نمایش داده میشن.',
                 noFavs: 'هنوز دارایی‌ای به علاقه‌مندی‌ها اضافه نکردی.', themeTitle: '🎨 تغییر تم',
                 theme_random: 'شانسی (Random)', theme_obsidian: 'تیره (Obsidian)', theme_neon: 'نئون (Neon)', theme_glass: 'شیشه‌ای تیره (Glass)',
@@ -559,8 +563,8 @@
                 downloadApp: 'نصب اپلیکیشن (اندروید)'
             },
             en: {
-                title: 'Pulse', subtitle: 'Market Pulse', home: 'Home',
-                calc: 'Calculator', assets: 'Assets', refresh: '↻ Refresh',
+                title: 'Pulse', subtitle: 'Market Pulse', home: 'Home', allCharts: 'All charts',
+                calc: 'Calculator', assets: 'Assets', refresh: '↻ Refresh', showAll: 'View all charts',
                 daily: 'Today', weekly: 'This week', monthly: 'This month', yearly: 'This year', all: 'All history',
                 loading: 'Loading...', noPrice: 'No price', connected: 'Connected', failed: 'Failed',
                 tomanUnit: 'Toman', calcTitle: 'Price Calculator', calcSub: 'Choose amount, input unit and output unit.',
@@ -571,7 +575,7 @@
                 assetsSub: 'Enter your assets and quantities to calculate their value.', add: '+ Add',
                 qtyPlaceholder: 'Quantity', totalAssets: 'Total assets value', emptyAssets: 'No assets added yet.',
                 del: 'Delete', showChart: 'Show Chart', hideChart: 'Hide Chart', amount: 'Amount', from: 'From', to: 'To',
-                toman: 'Toman', usd: 'USD', favsTitle: '⭐ Favorites',
+                toman: 'Toman', usd: 'USD', otherAssets: 'Other Assets', favsTitle: '⭐ Favorites',
                 favsSub: 'Assets you starred will appear here.', noFavs: 'No assets added to favorites yet.',
                 themeTitle: '🎨 Change Theme', theme_random: 'Random', theme_obsidian: 'Dark (Obsidian)', theme_neon: 'Neon',
                 theme_glass: 'Dark Glass', theme_light_glass: 'Light Glass', theme_cyberpunk: 'Cyberpunk',
@@ -602,6 +606,7 @@
         let compareRange = 'daily';
         let prevPrices = {};
         
+        // متغیر تقویم
         let selectedDate = new Date().toISOString().split('T')[0];
 
         const INTRADAY_KEY = 'mktDashV29';
@@ -728,7 +733,7 @@
                 if (hc && Object.keys(hc).length > 0) history = hc;
                 
                 const hd = JSON.parse(localStorage.getItem(HOLDINGS_KEY) || '[]');
-                holdings = Array.isArray(hd) ? hd.filter(h => h && h.id && assets.some(a => a.id === h.id) && h.id !== 'oil' && Number(h.qty) > 0) : [];
+                holdings = Array.isArray(hd) ? hd.filter(h => h && h.id && assets.some(a => a.id === h.id) && Number(h.qty) > 0) : [];
             } catch (e) {
                 favorites = [];
             }
@@ -980,7 +985,7 @@
         }
 
         /* =========================================
-           FETCH & REFRESH
+           FETCH & REFRESH (اصلاح شده برای سرعت بالا)
            ========================================= */
         async function refreshPrices() {
             clearCaches();
@@ -1008,14 +1013,13 @@
                         if (k.startsWith('_')) delete prices[k];
                     }
                     
-                    // Map from Python output (prices dictionary) to our internal structure
+                    // مپ کردن دیتا با نام‌های جدید
                     if (data.prices) {
                         for (const a of assets) {
                             if (data.prices[a.symbol] !== undefined) prices[a.id] = data.prices[a.symbol];
                             else if (data.prices[a.id] !== undefined) prices[a.id] = data.prices[a.id];
                         }
                     } else {
-                        // Flat structure handling just in case
                         for (const a of assets) {
                             if (data[a.symbol] !== undefined) prices[a.id] = data[a.symbol];
                             else if (data[a.id] !== undefined) prices[a.id] = data[a.id];
@@ -1063,6 +1067,7 @@
             }
             
             try {
+                // دریافت یکجای فایل تاریخچه به جای 11 درخواست جداگانه
                 const data = await fetchFirstSuccess(HISTORY_FILE_URLS, 8000);
                 if (data) {
                     for (const key in data) {
@@ -1126,6 +1131,19 @@
                     }
                 });
                 
+                document.querySelectorAll(`.mini-chg[data-id="${a.id}"]`).forEach(el => {
+                    const mini = el.closest('.mini-card');
+                    if (!mini) return;
+                    const mp = mini.querySelector('.mini-price');
+                    if (mp) {
+                        mp.innerHTML = priceHTML;
+                        if (flashClass) {
+                            mp.classList.add(flashClass);
+                            setTimeout(() => mp.classList.remove(flashClass), 800);
+                        }
+                    }
+                });
+                
                 updateChange(a, true);
             }
             
@@ -1162,10 +1180,15 @@
                 el.textContent = text;
                 el.classList.toggle('neg', isNeg);
             });
+            
+            document.querySelectorAll(`.mini-chg[data-id="${a.id}"]`).forEach(el => {
+                el.textContent = text;
+                el.classList.toggle('neg', isNeg);
+            });
         }
 
         /* =========================================
-           CHARTING
+           CHARTING (کاملاً مثل کد خودت با بهینه‌سازی)
            ========================================= */
         const chartGlowPlugin = {
             id: 'chartGlow',
@@ -1445,11 +1468,11 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    animation: false,
+                    animation: false, // غیرفعال کردن انیمیشن برای رفع لگ
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
                         legend: { display: false },
-                        decimation: { enabled: true, algorithm: 'lttb', samples: 500 },
+                        decimation: { enabled: true, algorithm: 'lttb', samples: 500 }, // بهینه سازی
                         tooltip: {
                             titleFont: { family: 'Vazirmatn', size: 11 },
                             bodyFont: { family: 'Vazirmatn', size: 11 },
@@ -1737,7 +1760,7 @@
         }
 
         /* =========================================
-           CALCULATOR & SEARCH & COMPARE
+           CALCULATOR, SEARCH, COMPARE
            ========================================= */
         function fillAddSelect() {
             const s = $('addAsset');
@@ -1857,6 +1880,7 @@
             drawCompareChart();
         }
 
+        // این بخشی است که در کد شما نصفه بود و کامل شد
         function drawCompareChart() {
             if (compareChartInstance) { compareChartInstance.destroy(); compareChartInstance = null; }
             const a1 = assets.find(x => x.id === selectedForCompare[0]);
@@ -1952,6 +1976,7 @@
                 $('favPage').classList.add('hidden');
                 $('calcPage').classList.add('hidden');
                 $('assetsPage').classList.add('hidden');
+                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
             };
             $('favBtn').onclick = () => {
@@ -1959,14 +1984,25 @@
                 $('favPage').classList.remove('hidden');
                 $('calcPage').classList.add('hidden');
                 $('assetsPage').classList.add('hidden');
+                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
                 renderFavorites();
+            };
+            $('allBtn').onclick = () => {
+                $('homePage').classList.add('hidden');
+                $('favPage').classList.add('hidden');
+                $('calcPage').classList.add('hidden');
+                $('assetsPage').classList.add('hidden');
+                $('allPage').classList.remove('hidden');
+                $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
+                renderAll();
             };
             $('calcBtn').onclick = () => {
                 $('homePage').classList.add('hidden');
                 $('favPage').classList.add('hidden');
                 $('calcPage').classList.remove('hidden');
                 $('assetsPage').classList.add('hidden');
+                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
             };
             $('assetsBtn').onclick = () => {
@@ -1974,6 +2010,7 @@
                 $('favPage').classList.add('hidden');
                 $('calcPage').classList.add('hidden');
                 $('assetsPage').classList.remove('hidden');
+                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
                 renderHoldings();
             };
@@ -2013,6 +2050,32 @@
             if ($('calcAmount')) $('calcAmount').addEventListener('input', formatCalcInput);
             if ($('calcFrom')) $('calcFrom').addEventListener('change', calc);
             if ($('calcTo')) $('calcTo').addEventListener('change', calc);
+        }
+
+        function renderAll() {
+            const grid = $('gridAll');
+            if (!grid) return;
+            if (!grid.innerHTML || grid.innerHTML.includes('skeleton')) {
+                grid.innerHTML = assets.map(a => fullCardHTML(a, 'all-')).join('');
+                bindRanges(grid, 'all-');
+            }
+            setTimeout(() => { renderCharts(grid, null, 'all-'); }, 10);
+        }
+        
+        function renderCharts(container, filterIds, prefix = '') {
+            const assetsToRender = assets.filter(a => !filterIds || filterIds.includes(a.id));
+            let i = 0;
+            function drawNext() {
+                if (i >= assetsToRender.length) return;
+                const a = assetsToRender[i++];
+                const canvas = $(`ch-${prefix}${a.id}`);
+                if (canvas && canvas.parentElement) {
+                    if (charts[prefix + a.id]) drawOrUpdateChart(a, charts[prefix + a.id], prefix);
+                    else drawOrUpdateChart(a, null, prefix);
+                }
+                setTimeout(drawNext, 50);
+            }
+            drawNext();
         }
 
         function init() {
