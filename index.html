@@ -23,7 +23,7 @@
 
     <style>
         /* =========================================
-           THEMES & VARIABLES (تم‌ها و متغیرها - دقیقاً مثل کد خودت)
+           THEMES & VARIABLES (تم‌ها و متغیرها - دقیقا کد خودت)
            ========================================= */
         :root, [data-theme="obsidian"] {
             --bg1: #000000; --bg2: #050505;
@@ -199,7 +199,8 @@
         .btn:hover { filter: brightness(1.15); }
         .btn-icon { font-size: 20px; padding: 8px 12px; }
 
-        .date-picker-wrap { display: flex; align-items: center; gap: 8px; background: var(--card1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); }
+        /* استایل تقویم (هماهنگ با تم خودت) */
+        .date-picker-wrap { display: flex; align-items: center; gap: 8px; background: var(--card1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .date-picker-wrap label { font-size: 13px; color: var(--muted); font-weight: 600; }
         .date-picker-wrap input { border: none; background: transparent; color: var(--txt); font-family: inherit; font-size: 13px; outline: none; font-weight: 600; cursor: pointer; }
 
@@ -287,9 +288,8 @@
         [data-theme="light-glass"] .range { background: rgba(255, 255, 255, 0.6); border-color: rgba(0, 0, 0, 0.05); }
         [data-theme="light-glass"] .range.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
 
-        /* نمودارها و پس زمینه مشکی برای تم تیره */
+        /* نمودارها - دقیقا کد خودت بدون تغییر */
         .chart-wrap { height: 190px; position: relative; min-height: 190px; z-index: 1; }
-        [data-theme="obsidian"] .chart-wrap { background-color: #000000; border-radius: 8px; padding: 5px; }
         canvas { width: 100% !important; height: 100% !important; display: block; }
 
         .expand-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; color: var(--muted); font-size: 14px; }
@@ -379,7 +379,6 @@
         
         <button class="btn active" id="homeBtn" data-t="home">📊 صفحه اصلی</button>
         <button class="btn" id="favBtn" data-t="favsTitle">⭐ علاقه‌مندی‌ها</button>
-        <button class="btn" id="allBtn" data-t="allCharts">📈 همه نمودارها</button>
         <button class="btn" id="calcBtn" data-t="calc">🧮 ماشین‌حساب</button>
         <button class="btn" id="assetsBtn" data-t="assets">💼 دارایی‌ها</button>
         
@@ -434,6 +433,7 @@
                 </div>
             </div>
             <div class="actions">
+                <!-- Date Picker Added Here -->
                 <div class="date-picker-wrap">
                     <label for="datePicker">📅 تاریخ:</label>
                     <input type="date" id="datePicker">
@@ -454,6 +454,7 @@
         </div>
 
         <div id="homePage">
+            <!-- تغییر: همه کارت‌ها با نمودار کامل در صفحه اصلی رندر می‌شوند -->
             <div class="grid" id="gridMain" style="margin-bottom: 20px;"></div>
         </div>
         
@@ -461,10 +462,6 @@
             <h2 data-t="favsTitle">⭐ علاقه‌مندی‌ها</h2>
             <p data-t="favsSub" style="font-size: 12px; color: var(--muted); margin-bottom: 16px;">دارایی‌هایی که ستاره دار کردی اینجا نمایش داده میشن.</p>
             <div class="grid" id="gridFavorites"></div>
-        </div>
-        
-        <div id="allPage" class="hidden">
-            <div class="grid" id="gridAll"></div>
         </div>
         
         <section class="hidden" id="calcPage">
@@ -507,7 +504,6 @@
         /* =========================================
            DATA & CONSTANTS
            ========================================= */
-        // آدرس فایل‌ها اصلاح شد تا یکجا خوانده شوند و سایت معطل نشود
         const HISTORY_FILE_URLS = [
             './data/history.json',
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history.json'
@@ -523,15 +519,13 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
-        // مپ کردن دارایی‌ها دقیقاً با اسکریپت پایتون
+        // مپ کردن دارایی‌ها دقیقاً مطابق اسکریپت پایتون
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
-            { id: 'eur', symbol: 'EUR_IRR_FREE', nid: 'eur', fa: 'یورو', en: 'Euro', unitFa: 'هر یورو', unitEn: 'per EUR' },
             { id: 'g18', symbol: 'GOLD_18K', nid: 'gold-18k', fa: 'طلای ۱۸ عیار', en: '18K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
             { id: 'g24', symbol: 'GOLD_24K', nid: 'gold-24k', fa: 'طلای ۲۴ عیار', en: '24K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
             { id: 'emami', symbol: 'COIN_FULL', nid: 'coin-emami', fa: 'سکه امامی', en: 'Emami Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
-            { id: 'bahar', symbol: 'COIN_BAHAR_IRR', nid: 'coin-bahar-azadi', fa: 'سکه بهار آزادی', en: 'Bahar Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'half', symbol: 'COIN_HALF', nid: 'coin-half', fa: 'نیم سکه', en: 'Half Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'quarter', symbol: 'COIN_QUARTER', nid: 'coin-quarter', fa: 'ربع سکه', en: 'Quarter Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'ounce', symbol: 'OUNCE', nid: 'ounce', fa: 'انس طلا', en: 'Gold Ounce', unitFa: 'هر اونس', unitEn: 'per ounce' },
@@ -606,7 +600,6 @@
         let compareRange = 'daily';
         let prevPrices = {};
         
-        // متغیر تقویم
         let selectedDate = new Date().toISOString().split('T')[0];
 
         const INTRADAY_KEY = 'mktDashV29';
@@ -985,7 +978,7 @@
         }
 
         /* =========================================
-           FETCH & REFRESH (اصلاح شده برای سرعت بالا)
+           FETCH & REFRESH
            ========================================= */
         async function refreshPrices() {
             clearCaches();
@@ -1013,7 +1006,6 @@
                         if (k.startsWith('_')) delete prices[k];
                     }
                     
-                    // مپ کردن دیتا با نام‌های جدید
                     if (data.prices) {
                         for (const a of assets) {
                             if (data.prices[a.symbol] !== undefined) prices[a.id] = data.prices[a.symbol];
@@ -1032,8 +1024,6 @@
                             else if (data.changes[a.id] !== undefined) changes[a.id] = data.changes[a.id];
                         }
                     }
-                    
-                    if (data.sources) Object.assign(sources, data.sources);
                     
                     for (const a of assets) {
                         const p = prices[a.id];
@@ -1067,7 +1057,6 @@
             }
             
             try {
-                // دریافت یکجای فایل تاریخچه به جای 11 درخواست جداگانه
                 const data = await fetchFirstSuccess(HISTORY_FILE_URLS, 8000);
                 if (data) {
                     for (const key in data) {
@@ -1131,19 +1120,6 @@
                     }
                 });
                 
-                document.querySelectorAll(`.mini-chg[data-id="${a.id}"]`).forEach(el => {
-                    const mini = el.closest('.mini-card');
-                    if (!mini) return;
-                    const mp = mini.querySelector('.mini-price');
-                    if (mp) {
-                        mp.innerHTML = priceHTML;
-                        if (flashClass) {
-                            mp.classList.add(flashClass);
-                            setTimeout(() => mp.classList.remove(flashClass), 800);
-                        }
-                    }
-                });
-                
                 updateChange(a, true);
             }
             
@@ -1180,15 +1156,10 @@
                 el.textContent = text;
                 el.classList.toggle('neg', isNeg);
             });
-            
-            document.querySelectorAll(`.mini-chg[data-id="${a.id}"]`).forEach(el => {
-                el.textContent = text;
-                el.classList.toggle('neg', isNeg);
-            });
         }
 
         /* =========================================
-           CHARTING (کاملاً مثل کد خودت با بهینه‌سازی)
+           CHARTING
            ========================================= */
         const chartGlowPlugin = {
             id: 'chartGlow',
@@ -1760,7 +1731,7 @@
         }
 
         /* =========================================
-           CALCULATOR, SEARCH, COMPARE
+           CALCULATOR & SEARCH & COMPARE
            ========================================= */
         function fillAddSelect() {
             const s = $('addAsset');
@@ -1880,7 +1851,6 @@
             drawCompareChart();
         }
 
-        // این بخشی است که در کد شما نصفه بود و کامل شد
         function drawCompareChart() {
             if (compareChartInstance) { compareChartInstance.destroy(); compareChartInstance = null; }
             const a1 = assets.find(x => x.id === selectedForCompare[0]);
@@ -1976,7 +1946,6 @@
                 $('favPage').classList.add('hidden');
                 $('calcPage').classList.add('hidden');
                 $('assetsPage').classList.add('hidden');
-                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
             };
             $('favBtn').onclick = () => {
@@ -1984,25 +1953,14 @@
                 $('favPage').classList.remove('hidden');
                 $('calcPage').classList.add('hidden');
                 $('assetsPage').classList.add('hidden');
-                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
                 renderFavorites();
-            };
-            $('allBtn').onclick = () => {
-                $('homePage').classList.add('hidden');
-                $('favPage').classList.add('hidden');
-                $('calcPage').classList.add('hidden');
-                $('assetsPage').classList.add('hidden');
-                $('allPage').classList.remove('hidden');
-                $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
-                renderAll();
             };
             $('calcBtn').onclick = () => {
                 $('homePage').classList.add('hidden');
                 $('favPage').classList.add('hidden');
                 $('calcPage').classList.remove('hidden');
                 $('assetsPage').classList.add('hidden');
-                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
             };
             $('assetsBtn').onclick = () => {
@@ -2010,7 +1968,6 @@
                 $('favPage').classList.add('hidden');
                 $('calcPage').classList.add('hidden');
                 $('assetsPage').classList.remove('hidden');
-                $('allPage').classList.add('hidden');
                 $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
                 renderHoldings();
             };
@@ -2050,32 +2007,6 @@
             if ($('calcAmount')) $('calcAmount').addEventListener('input', formatCalcInput);
             if ($('calcFrom')) $('calcFrom').addEventListener('change', calc);
             if ($('calcTo')) $('calcTo').addEventListener('change', calc);
-        }
-
-        function renderAll() {
-            const grid = $('gridAll');
-            if (!grid) return;
-            if (!grid.innerHTML || grid.innerHTML.includes('skeleton')) {
-                grid.innerHTML = assets.map(a => fullCardHTML(a, 'all-')).join('');
-                bindRanges(grid, 'all-');
-            }
-            setTimeout(() => { renderCharts(grid, null, 'all-'); }, 10);
-        }
-        
-        function renderCharts(container, filterIds, prefix = '') {
-            const assetsToRender = assets.filter(a => !filterIds || filterIds.includes(a.id));
-            let i = 0;
-            function drawNext() {
-                if (i >= assetsToRender.length) return;
-                const a = assetsToRender[i++];
-                const canvas = $(`ch-${prefix}${a.id}`);
-                if (canvas && canvas.parentElement) {
-                    if (charts[prefix + a.id]) drawOrUpdateChart(a, charts[prefix + a.id], prefix);
-                    else drawOrUpdateChart(a, null, prefix);
-                }
-                setTimeout(drawNext, 50);
-            }
-            drawNext();
         }
 
         function init() {
