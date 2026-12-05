@@ -462,18 +462,24 @@
     <script>
         'use strict';
 
-        const HISTORY_FILE_URLS = [
-            './data/history.json',
-            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history.json'
+        /* =========================================
+           اصلاح مسیرها: برگرداندن به حالت پوشه‌ای اصلی شما
+           ========================================= */
+        const HISTORY_URLS = [
+            './data/history/',
+            'https://raw.githubusercontent.com/sina132009/-gold-dashboard/main/data/history/',
+            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history/'
         ];
         
         const LATEST_PRICES_URLS = [
             './data/latest-prices.json',
+            'https://raw.githubusercontent.com/sina132009/-gold-dashboard/main/data/latest-prices.json',
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/latest-prices.json'
         ];
         
         const GITHUB_URLS_INTRADAY = [
             './data/intraday.json',
+            'https://raw.githubusercontent.com/sina132009/-gold-dashboard/main/data/intraday.json',
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
@@ -557,9 +563,9 @@
 
         const INTRADAY_KEY = 'mktDashV29';
         const HOLDINGS_KEY = 'mktDashHoldingsV2';
-        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV30';
+        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV31';
         const FAVORITES_KEY = 'pulseFavoritesV27';
-        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV2';
+        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV3';
 
         const $ = id => document.getElementById(id);
         const t = k => words[lang][k] || k;
@@ -665,7 +671,6 @@
                 const validThemes = ['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate', 'random'];
                 if (validThemes.includes(th)) theme = th;
                 
-                // تنظیم تم تصادفی هنگام لود
                 if (theme === 'random') {
                     const availableThemes = ['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate'];
                     activeTheme = availableThemes[Math.floor(Math.random() * availableThemes.length)];
@@ -995,6 +1000,9 @@
             }
         }
 
+        /* =========================================
+           اصلاح اصلی: دانلود موازی فایل‌های تاریخچه
+           ========================================= */
         async function loadHistories() {
             clearCaches();
             const lastCacheTime = Number(localStorage.getItem(HISTORY_CACHE_TIME_KEY) || 0);
@@ -1006,23 +1014,32 @@
                 return;
             }
             
-            try {
-                const data = await fetchFirstSuccess(HISTORY_FILE_URLS, 8000);
-                if (data) {
-                    for (const key in data) {
-                        const asset = assets.find(a => a.symbol === key || a.id === key);
-                        if (asset && Array.isArray(data[key])) {
-                            history[asset.id] = data[key].map(p => {
-                                const parts = p.date.split('-');
-                                const time = parts.length === 3 ? new Date(parts[0], parts[1]-1, parts[2], 12, 0, 0).getTime() : parseTime(p.date);
-                                return { time, close: p.price, date: p.date };
-                            }).filter(p => Number.isFinite(p.time) && p.close > 0).sort((a, b) => a.time - b.time);
+            // دانلود همزمان همه فایل‌ها با Promise.all برای جلوگیری از معطلی 2-3 دقیقه‌ای
+            const promises = assets.map(async (a) => {
+                let bestPts = history[a.id] || null;
+                for (const base of HISTORY_URLS) {
+                    try {
+                        const u = base + encodeURIComponent(a.symbol) + '.json';
+                        const pl = await fetchJson(u, 5000);
+                        const rows = Array.isArray(pl?.data) ? pl.data : (Array.isArray(pl) ? pl : []);
+                        const pts = rows.map(r => ({
+                            time: parseTime(r.t_tehran || r.t || r.timestamp || r.date),
+                            date: r.date_jalali || r.date || '',
+                            close: Number(r.close ?? r.price ?? r.value),
+                            low: Number(r.low ?? r.min ?? 0),
+                            high: Number(r.high ?? r.max ?? 0)
+                        })).filter(p => Number.isFinite(p.time) && p.close > 0).sort((a, b) => a.time - b.time);
+                        
+                        if (pts.length > 0) {
+                            bestPts = pts;
+                            break; // وقتی فایل رو پیدا کرد، دیگه دنبال بقیه آدرس‌ها نمی‌گرده
                         }
-                    }
+                    } catch (e) {}
                 }
-            } catch (e) {
-                console.warn("Error loading history.json", e);
-            }
+                if (bestPts) history[a.id] = bestPts;
+            });
+
+            await Promise.all(promises);
             
             try {
                 localStorage.setItem(HISTORY_CACHE_KEY, JSON.stringify(history));
@@ -1156,7 +1173,6 @@
                 chartInstance.data.datasets[0].borderColor = themeColor;
                 chartInstance.data.datasets[0].backgroundColor = fillGradient;
                 chartInstance.data.datasets[0].borderWidth = 3.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 6;
                 chartInstance.data.datasets[0].pointHoverBackgroundColor = '#fff';
                 chartInstance.data.datasets[0].pointHoverBorderColor = themeColor;
@@ -1170,7 +1186,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 6;
             } else if (themeName === 'oceanic') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1182,7 +1197,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 6;
             } else if (themeName === 'slate') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1194,7 +1208,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 6;
             } else if (themeName === 'glass') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1206,7 +1219,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 6;
             } else if (themeName === 'obsidian') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1218,7 +1230,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 3;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 6;
             } else { // neon
                 let color = isUp ? '#00e676' : '#ff1744';
@@ -1234,7 +1245,6 @@
                 chartInstance.data.datasets[0].borderColor = color;
                 chartInstance.data.datasets[0].backgroundColor = grad;
                 chartInstance.data.datasets[0].borderWidth = themeName === 'neon' ? 2.8 : 2.2;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 6;
             }
 
@@ -1278,8 +1288,10 @@
             chartInstance.options.scales.y.min = yMin;
             chartInstance.options.scales.y.max = yMax;
             
+            // منطق نمایش نقاط: اگر تعداد داده‌ها کم بود، نقطه‌ها رو نشون بده تا خالی نباشه
             chartInstance.data.datasets.forEach(ds => {
-                if (ds.pointRadius !== undefined) ds.pointRadius = 0;
+                ds.pointRadius = pts.length < 50 ? 3 : 0;
+                ds.pointBackgroundColor = ds.borderColor;
             });
             
             chartInstance.options.plugins.tooltip.callbacks.title = function(items) {
@@ -1359,7 +1371,7 @@
             if (!cv) return;
             const ctx = cv.getContext('2d');
             
-            let dataset = { data: dataVals, fill: true, tension: .35, pointRadius: 0, pointHoverRadius: 6, spanGaps: true };
+            let dataset = { data: dataVals, fill: true, tension: .35, pointRadius: pts.length < 50 ? 3 : 0, pointHoverRadius: 6, spanGaps: true };
             
             if (activeTheme === 'cyberpunk') dataset = { ...dataset, borderColor: '#00ffcc', backgroundColor: 'rgba(0,255,204,0.1)' };
             else if (activeTheme === 'oceanic') dataset = { ...dataset, borderColor: '#64ffda', backgroundColor: 'rgba(100,255,218,0.1)' };
@@ -1858,11 +1870,10 @@
                 btn.onclick = () => {
                     let selectedTheme = btn.dataset.themeVal;
                     
-                    // منطق انتخاب تم تصادفی
                     if (selectedTheme === 'random') {
                         const availableThemes = ['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate'];
                         selectedTheme = availableThemes[Math.floor(Math.random() * availableThemes.length)];
-                        theme = 'random'; // ذخیره وضعیت رندوم برای دفعات بعد
+                        theme = 'random'; 
                         activeTheme = selectedTheme;
                     } else {
                         theme = selectedTheme;
