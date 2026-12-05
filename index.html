@@ -10,7 +10,6 @@
     <meta property="og:url" content="https://sina132009.github.io/">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- PWA Configurations -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#111111">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -23,7 +22,7 @@
 
     <style>
         /* =========================================
-           THEMES & VARIABLES (تم‌ها و متغیرها - دقیقا کد خودت)
+           THEMES & VARIABLES (تم‌ها و متغیرها - بدون ساکورا و قهوه‌ای)
            ========================================= */
         :root, [data-theme="obsidian"] {
             --bg1: #000000; --bg2: #050505;
@@ -95,26 +94,6 @@
             --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
         }
 
-        [data-theme="coffee"] {
-            --bg1: #f9f6f0; --bg2: #ebdcd0;
-            --card1: rgba(255, 255, 255, 0.85); --card2: rgba(250, 245, 235, 0.9);
-            --line: rgba(139, 90, 43, 0.15);
-            --txt: #3e2723; --muted: #8d6e63;
-            --green: #2e7d32; --red: #c62828;
-            --accent: #d84315; 
-            --shadow: 0 10px 30px rgba(139, 90, 43, 0.12), 0 2px 5px rgba(139, 90, 43, 0.05);
-        }
-
-        [data-theme="sakura"] {
-            --bg1: #fff0f5; --bg2: #e6e6fa;
-            --card1: rgba(255, 255, 255, 0.75); --card2: rgba(255, 245, 250, 0.8);
-            --line: rgba(255, 182, 193, 0.3);
-            --txt: #4a2535; --muted: #a67c8f;
-            --green: #059669; --red: #e11d48;
-            --accent: #ff69b4; 
-            --shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.15);
-        }
-
         /* =========================================
            ATMOSPHERE & BACKGROUNDS
            ========================================= */
@@ -142,18 +121,18 @@
         [data-theme="obsidian"] body::before { background: radial-gradient(circle at 50% 0%, #111 0%, #000 70%); }
         [data-theme="neon"] body::before { background: radial-gradient(circle at 10% 0%, #3d0a6b, transparent 45%), radial-gradient(circle at 90% 10%, #00605a, transparent 40%), radial-gradient(circle at 50% 100%, #6b0a4a, transparent 45%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="glass"] body::before { background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.15), transparent 40%), radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.15), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); background-attachment: fixed; }
+        /* اصلاح پس زمینه تم روشن */
+        [data-theme="light-glass"] body::before { background: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.05), transparent 40%), radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.05), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="cyberpunk"] body::before { background: linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="cyberpunk"] body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(0, 255, 204, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px); background-size: 30px 30px; mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%); -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%); }
         [data-theme="oceanic"] body::before { background: radial-gradient(circle at 50% -20%, rgba(100, 255, 218, 0.15) 0%, transparent 60%), radial-gradient(circle at 10% 80%, rgba(0, 180, 216, 0.1) 0%, transparent 50%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="slate"] body::before { background: radial-gradient(at 0% 0%, rgba(180, 142, 173, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(143, 188, 187, 0.15) 0px, transparent 50%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
-        [data-theme="coffee"] body::before { background: radial-gradient(circle at 20% 0%, rgba(216, 67, 21, 0.08) 0%, transparent 40%), radial-gradient(circle at 80% 100%, rgba(139, 90, 43, 0.08) 0%, transparent 40%), linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
-        [data-theme="sakura"] body::before { background: radial-gradient(circle at 10% 20%, rgba(255, 105, 180, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(147, 112, 219, 0.15) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(255, 182, 193, 0.2) 0%, transparent 60%), linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
 
         /* =========================================
            BASE UI STYLES
            ========================================= */
         .skeleton { background: #222; background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; color: transparent !important; pointer-events: none; }
-        [data-theme="light-glass"] .skeleton, [data-theme="coffee"] .skeleton, [data-theme="sakura"] .skeleton { background: #e2e8f0; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; }
+        [data-theme="light-glass"] .skeleton { background: #e2e8f0; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; }
         @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
         
         .sk-card { height: 280px; border-radius: 18px; border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -177,8 +156,6 @@
         [data-theme="cyberpunk"] .logo { background: linear-gradient(145deg, #00ffcc, #00e6b8); color: #000; box-shadow: 0 0 15px rgba(0, 255, 204, 0.5); }
         [data-theme="oceanic"] .logo { background: linear-gradient(145deg, #00b4d8, #0077b6); color: #fff; box-shadow: 0 0 15px rgba(0, 180, 216, 0.4); }
         [data-theme="slate"] .logo { background: linear-gradient(145deg, #b48ead, #8fbcbb); color: #2e3440; }
-        [data-theme="coffee"] .logo { background: linear-gradient(145deg, #d84315, #8d6e63); color: #fff; }
-        [data-theme="sakura"] .logo { background: linear-gradient(145deg, #ff69b4, #da70d6); color: #fff; }
         [data-theme="light-glass"] .logo { background: linear-gradient(145deg, #60a5fa, #3b82f6); color: #fff; }
 
         .brand h1 { font-size: 20px; font-weight: 800; transition: all 0.3s; }
@@ -189,8 +166,6 @@
         [data-theme="cyberpunk"] .brand h1 { background: linear-gradient(90deg, #fff, #00ffcc); -webkit-background-clip: text; background-clip: text; color: transparent; }
         [data-theme="oceanic"] .brand h1 { background: linear-gradient(90deg, #e6f1ff, #64ffda); -webkit-background-clip: text; background-clip: text; color: transparent; }
         [data-theme="slate"] .brand h1 { background: linear-gradient(90deg, #eceff4, #b48ead); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        [data-theme="coffee"] .brand h1 { background: linear-gradient(90deg, #3e2723, #d84315); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        [data-theme="sakura"] .brand h1 { background: linear-gradient(90deg, #4a2535, #ff69b4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
         .brand p { font-size: 11px; color: var(--muted); margin-top: 2px; }
         .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -199,7 +174,6 @@
         .btn:hover { filter: brightness(1.15); }
         .btn-icon { font-size: 20px; padding: 8px 12px; }
 
-        /* استایل تقویم (هماهنگ با تم خودت) */
         .date-picker-wrap { display: flex; align-items: center; gap: 8px; background: var(--card1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .date-picker-wrap label { font-size: 13px; color: var(--muted); font-weight: 600; }
         .date-picker-wrap input { border: none; background: transparent; color: var(--txt); font-family: inherit; font-size: 13px; outline: none; font-weight: 600; cursor: pointer; }
@@ -209,14 +183,13 @@
         .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(243, 198, 35, 0.2); }
         [data-theme="cyberpunk"] .search-input:focus { box-shadow: 0 0 10px rgba(0, 255, 204, 0.3); }
         [data-theme="oceanic"] .search-input:focus { box-shadow: 0 0 10px rgba(0, 180, 216, 0.3); }
-        [data-theme="sakura"] .search-input:focus { box-shadow: 0 0 10px rgba(255, 105, 180, 0.3); }
         .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; pointer-events: none; }
 
         .drawer { position: fixed; top: 0; right: -280px; width: 280px; height: 100vh; background: var(--card1); border-left: 1px solid var(--line); transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000; display: flex; flex-direction: column; padding: 20px; padding-bottom: 30px; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5); overflow-y: auto; overflow-x: hidden; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
         .drawer::-webkit-scrollbar { width: 6px; }
         .drawer::-webkit-scrollbar-track { background: transparent; }
         .drawer::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
-        [data-theme="light-glass"] .drawer::-webkit-scrollbar-thumb, [data-theme="coffee"] .drawer::-webkit-scrollbar-thumb, [data-theme="sakura"] .drawer::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); }
+        [data-theme="light-glass"] .drawer::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); }
         .drawer.open { right: 0; }
         
         .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(5px); }
@@ -225,8 +198,8 @@
         .drawer .btn { width: 100%; justify-content: flex-start; margin-bottom: 10px; padding: 12px 15px; font-size: 14px; border: none; background: transparent; }
         .drawer .btn:hover { background: rgba(255, 255, 255, 0.05); }
         [data-theme="glass"] .drawer .btn.active { background: var(--accent); color: #020617; }
-        [data-theme="light-glass"] .drawer .btn:hover, [data-theme="coffee"] .drawer .btn:hover, [data-theme="sakura"] .drawer .btn:hover { background: rgba(0, 0, 0, 0.05); }
-        [data-theme="light-glass"] .drawer .btn.active, [data-theme="coffee"] .drawer .btn.active, [data-theme="sakura"] .drawer .btn.active { background: var(--accent); color: #fff; }
+        [data-theme="light-glass"] .drawer .btn:hover { background: rgba(0, 0, 0, 0.05); }
+        [data-theme="light-glass"] .drawer .btn.active { background: var(--accent); color: #fff; }
         [data-theme="cyberpunk"] .drawer .btn.active { background: rgba(0, 255, 204, 0.1); color: #00ffcc; border-left: 3px solid #00ffcc; }
         .drawer .divider { height: 1px; background: var(--line); margin: 15px 0; }
 
@@ -235,9 +208,9 @@
         .theme-option { padding: 8px 12px; border-radius: 8px; background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 12px; cursor: pointer; text-align: right; transition: 0.2s; display: flex; align-items: center; gap: 8px; font-family: inherit; }
         [dir="ltr"] .theme-option { text-align: left; }
         .theme-option:hover { background: rgba(255, 255, 255, 0.05); color: var(--txt); }
-        [data-theme="light-glass"] .theme-option:hover, [data-theme="coffee"] .theme-option:hover, [data-theme="sakura"] .theme-option:hover { background: rgba(0, 0, 0, 0.05); }
+        [data-theme="light-glass"] .theme-option:hover { background: rgba(0, 0, 0, 0.05); }
         .theme-option.active-theme { border-color: var(--accent); color: var(--accent); font-weight: bold; background: rgba(255, 255, 255, 0.05); }
-        [data-theme="light-glass"] .theme-option.active-theme, [data-theme="coffee"] .theme-option.active-theme, [data-theme="sakura"] .theme-option.active-theme { background: rgba(0, 0, 0, 0.02); }
+        [data-theme="light-glass"] .theme-option.active-theme { background: rgba(0, 0, 0, 0.02); }
 
         .status { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card2); backdrop-filter: blur(10px); }
         .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
@@ -251,8 +224,6 @@
         
         [data-theme="cyberpunk"] .card, [data-theme="cyberpunk"] .mini-card { border: 1px solid rgba(0, 255, 204, 0.2); border-radius: 4px; border-top: 2px solid rgba(0, 255, 204, 0.6); clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px)); }
         [data-theme="cyberpunk"] .card:hover, [data-theme="cyberpunk"] .mini-card:hover { box-shadow: 0 0 25px rgba(0, 255, 204, 0.3); }
-        [data-theme="coffee"] .card, [data-theme="coffee"] .mini-card { border-radius: 8px; box-shadow: 0 10px 30px rgba(139, 90, 43, 0.15), 0 2px 5px rgba(139, 90, 43, 0.05); }
-        [data-theme="sakura"] .card, [data-theme="sakura"] .mini-card { border-radius: 24px; }
         [data-theme="slate"] .card, [data-theme="slate"] .mini-card { border-radius: 12px; }
         [data-theme="light-glass"] .card, [data-theme="light-glass"] .mini-card { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.82); box-shadow: 0 6px 24px 0 rgba(31, 41, 55, 0.06); }
 
@@ -264,7 +235,7 @@
         .star-btn:hover, .cmp-btn:hover { opacity: 0.7; transform: scale(1.1); }
         .star-btn.active { opacity: 1; filter: grayscale(0); text-shadow: 0 0 10px var(--accent); }
         .cmp-btn.active-cmp { opacity: 1; filter: grayscale(0); color: var(--accent); text-shadow: 0 0 10px var(--accent); }
-        [data-theme="light-glass"] .star-btn, [data-theme="light-glass"] .cmp-btn, [data-theme="coffee"] .star-btn, [data-theme="coffee"] .cmp-btn, [data-theme="sakura"] .star-btn, [data-theme="sakura"] .cmp-btn { opacity: 0.4; }
+        [data-theme="light-glass"] .star-btn, [data-theme="light-glass"] .cmp-btn { opacity: 0.4; }
 
         .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
         .card-title-wrap { display: flex; align-items: flex-start; gap: 8px; }
@@ -288,19 +259,17 @@
         [data-theme="light-glass"] .range { background: rgba(255, 255, 255, 0.6); border-color: rgba(0, 0, 0, 0.05); }
         [data-theme="light-glass"] .range.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
 
-        /* نمودارها - دقیقا کد خودت بدون تغییر */
         .chart-wrap { height: 190px; position: relative; min-height: 190px; z-index: 1; }
         canvas { width: 100% !important; height: 100% !important; display: block; }
 
         .expand-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; color: var(--muted); font-size: 14px; }
         .expand-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); box-shadow: 0 0 10px var(--accent); }
-        [data-theme="light-glass"] .expand-btn, [data-theme="coffee"] .expand-btn, [data-theme="sakura"] .expand-btn { background: rgba(0, 0, 0, 0.03); }
+        [data-theme="light-glass"] .expand-btn { background: rgba(0, 0, 0, 0.03); }
         [data-theme="cyberpunk"] .expand-btn { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
 
         .close-expand-btn { background: none; border: none; color: var(--red); font-size: 18px; cursor: pointer; padding: 0; margin-right: 8px; transition: transform 0.2s; }
         .close-expand-btn:hover { transform: scale(1.2); }
 
-        /* Modals & Other Pages */
         .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s; backdrop-filter: blur(5px); }
         .modal.open { opacity: 1; pointer-events: auto; }
         .modal-content { background: var(--card1); border: 1px solid var(--line); border-radius: 16px; width: 90%; max-width: 600px; padding: 20px; position: relative; box-shadow: var(--shadow); backdrop-filter: blur(20px); }
@@ -365,7 +334,8 @@
         }
     </style>
 </head>
-<body data-theme="obsidian">
+<!-- data-theme رو از بادی برداشتم تا پیش‌فرض با جاوااسکریپت لود بشه و تداخلی پیش نیاد -->
+<body>
     <!-- Drawer & Overlay -->
     <div class="drawer-overlay" id="drawerOverlay"></div>
     <div class="drawer" id="drawer">
@@ -398,8 +368,7 @@
             <button class="theme-option" data-t="theme_oceanic" data-theme-val="oceanic">🌊 اقیانوس (Oceanic)</button>
             <button class="theme-option" data-t="theme_slate" data-theme-val="slate">🌌 اسلیت (Slate)</button>
             <button class="theme-option" data-t="theme_light_glass" data-theme-val="light-glass">☁️ شیشه‌ای روشن (Light Glass)</button>
-            <button class="theme-option" data-t="theme_coffee" data-theme-val="coffee">☕ قهوه‌ای (Coffee)</button>
-            <button class="theme-option" data-t="theme_sakura" data-theme-val="sakura">🌸 ساکورا (Sakura)</button>
+            <!-- تم‌های ساکورا و قهوه‌ای حذف شدند -->
         </div>
         
         <div class="divider"></div>
@@ -433,7 +402,6 @@
                 </div>
             </div>
             <div class="actions">
-                <!-- Date Picker Added Here -->
                 <div class="date-picker-wrap">
                     <label for="datePicker">📅 تاریخ:</label>
                     <input type="date" id="datePicker">
@@ -454,7 +422,6 @@
         </div>
 
         <div id="homePage">
-            <!-- تغییر: همه کارت‌ها با نمودار کامل در صفحه اصلی رندر می‌شوند -->
             <div class="grid" id="gridMain" style="margin-bottom: 20px;"></div>
         </div>
         
@@ -519,7 +486,7 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
-        // مپ کردن دارایی‌ها دقیقاً مطابق اسکریپت پایتون
+        // مثقال طلا حذف شد
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
@@ -528,8 +495,7 @@
             { id: 'emami', symbol: 'COIN_FULL', nid: 'coin-emami', fa: 'سکه امامی', en: 'Emami Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'half', symbol: 'COIN_HALF', nid: 'coin-half', fa: 'نیم سکه', en: 'Half Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'quarter', symbol: 'COIN_QUARTER', nid: 'coin-quarter', fa: 'ربع سکه', en: 'Quarter Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
-            { id: 'ounce', symbol: 'OUNCE', nid: 'ounce', fa: 'انس طلا', en: 'Gold Ounce', unitFa: 'هر اونس', unitEn: 'per ounce' },
-            { id: 'mesghal', symbol: 'MESGHAL', nid: 'mesghal', fa: 'مثقال طلا', en: 'Mesghal', unitFa: 'هر مثقال', unitEn: 'per mesghal' }
+            { id: 'ounce', symbol: 'OUNCE', nid: 'ounce', fa: 'انس طلا', en: 'Gold Ounce', unitFa: 'هر اونس', unitEn: 'per ounce' }
         ];
 
         const words = {
@@ -551,8 +517,8 @@
                 noFavs: 'هنوز دارایی‌ای به علاقه‌مندی‌ها اضافه نکردی.', themeTitle: '🎨 تغییر تم',
                 theme_random: 'شانسی (Random)', theme_obsidian: 'تیره (Obsidian)', theme_neon: 'نئون (Neon)', theme_glass: 'شیشه‌ای تیره (Glass)',
                 theme_light_glass: 'شیشه‌ای روشن (Light Glass)', theme_cyberpunk: 'سایبرپانک (Cyberpunk)',
-                theme_oceanic: 'اقیانوس (Oceanic)', theme_slate: 'اسلیت (Slate)', theme_coffee: 'قهوه‌ای (Coffee)',
-                theme_sakura: 'ساکورا (Sakura)', searchPlaceholder: 'جستجوی دارایی (مثلا: دلار، تتر، طلا...)',
+                theme_oceanic: 'اقیانوس (Oceanic)', theme_slate: 'اسلیت (Slate)',
+                searchPlaceholder: 'جستجوی دارایی (مثلا: دلار، تتر، طلا...)',
                 compareTitle: 'مقایسه دارایی‌ها', selectTwo: 'برای مقایسه، دقیقاً دو دارایی را با دکمه 📊 انتخاب کنید.',
                 downloadApp: 'نصب اپلیکیشن (اندروید)'
             },
@@ -573,7 +539,7 @@
                 favsSub: 'Assets you starred will appear here.', noFavs: 'No assets added to favorites yet.',
                 themeTitle: '🎨 Change Theme', theme_random: 'Random', theme_obsidian: 'Dark (Obsidian)', theme_neon: 'Neon',
                 theme_glass: 'Dark Glass', theme_light_glass: 'Light Glass', theme_cyberpunk: 'Cyberpunk',
-                theme_oceanic: 'Oceanic', theme_slate: 'Slate', theme_coffee: 'Coffee', theme_sakura: 'Sakura',
+                theme_oceanic: 'Oceanic', theme_slate: 'Slate',
                 searchPlaceholder: 'Search assets (e.g. USD, Gold...)', compareTitle: 'Assets Comparison',
                 selectTwo: 'Select exactly two assets using the 📊 button.', downloadApp: 'Install App (Android)'
             }
@@ -714,9 +680,11 @@
                 const s = localStorage.getItem('mktLang');
                 if (s === 'fa' || s === 'en') lang = s;
                 
+                // حذف ساکورا و قهوه‌ای از لیست تم‌ها
                 const th = localStorage.getItem('mktTheme');
-                if (['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate', 'coffee', 'sakura', 'random'].includes(th)) theme = th;
+                if (['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate', 'random'].includes(th)) theme = th;
                 activeTheme = theme;
+                // اعمال تم روی تگ html، نه body
                 document.documentElement.setAttribute('data-theme', theme);
                 
                 const f = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
@@ -1168,7 +1136,7 @@
                 const ds = chart.data.datasets[args.index];
                 const currentTheme = document.documentElement.getAttribute('data-theme');
                 
-                if (currentTheme === 'cyberpunk' || currentTheme === 'oceanic' || currentTheme === 'sakura') {
+                if (currentTheme === 'cyberpunk' || currentTheme === 'oceanic') {
                     ctx.save();
                     ctx.shadowBlur = currentTheme === 'cyberpunk' ? 15 : 10;
                     ctx.shadowColor = ds.borderColor;
@@ -1176,7 +1144,7 @@
             },
             afterDatasetDraw(chart, args, options) {
                 const currentTheme = document.documentElement.getAttribute('data-theme');
-                if (currentTheme === 'cyberpunk' || currentTheme === 'oceanic' || currentTheme === 'sakura') {
+                if (currentTheme === 'cyberpunk' || currentTheme === 'oceanic') {
                     chart.ctx.restore();
                 }
             }
@@ -1190,8 +1158,7 @@
             const width = chartInstance.width || 500;
             
             let gc = 'rgba(255,255,255,.05)', tc = '#888';
-            if (['light-glass', 'coffee'].includes(themeName)) { gc = 'rgba(0,0,0,.04)'; tc = '#64748b'; }
-            if (themeName === 'sakura') { gc = 'rgba(255,105,180,.1)'; tc = '#a67c8f'; }
+            if (themeName === 'light-glass') { gc = 'rgba(0,0,0,.04)'; tc = '#64748b'; }
             if (themeName === 'cyberpunk') { gc = 'rgba(0,255,204,.08)'; tc = '#6b8a99'; }
             if (themeName === 'oceanic') { gc = 'rgba(100,255,218,.08)'; tc = '#8892b0'; }
             if (themeName === 'slate') { gc = 'rgba(255,255,255,.08)'; tc = '#8fbcbb'; }
@@ -1202,11 +1169,9 @@
             chartInstance.options.scales.y.grid.color = gc;
             chartInstance.options.scales.y.ticks.color = tc;
 
-            if (['light-glass', 'coffee', 'sakura'].includes(themeName)) {
+            if (themeName === 'light-glass') {
                 const colorMap = { usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
-                let themeColor = colorMap[a.id] || '#3b82f6';
-                if (themeName === 'coffee') themeColor = '#d84315';
-                if (themeName === 'sakura') themeColor = '#ec4899';
+                const themeColor = colorMap[a.id] || '#3b82f6';
                 
                 const fillGradient = ctx.createLinearGradient(0, 0, 0, 190);
                 fillGradient.addColorStop(0, themeColor + '66');
@@ -1298,7 +1263,7 @@
             }
 
             let bg = 'rgba(5,12,25,.96)', ttl = '#fff', bdy = '#fff', brd = 'rgba(255,255,255,.2)';
-            if (['light-glass', 'coffee', 'sakura'].includes(themeName)) {
+            if (themeName === 'light-glass') {
                 bg = 'rgba(255,255,255,.95)'; ttl = '#1e293b'; bdy = '#334155'; brd = 'rgba(0,0,0,.1)';
             }
             if (themeName === 'cyberpunk') { bg = 'rgba(11,9,20,.95)'; brd = '#00ffcc'; }
@@ -1423,8 +1388,6 @@
             if (activeTheme === 'cyberpunk') dataset = { ...dataset, borderColor: '#00ffcc', backgroundColor: 'rgba(0,255,204,0.1)' };
             else if (activeTheme === 'oceanic') dataset = { ...dataset, borderColor: '#64ffda', backgroundColor: 'rgba(100,255,218,0.1)' };
             else if (activeTheme === 'slate') dataset = { ...dataset, borderColor: '#b48ead', backgroundColor: 'rgba(180,142,173,0.1)' };
-            else if (activeTheme === 'coffee') dataset = { ...dataset, borderColor: '#d84315', backgroundColor: 'rgba(216,67,21,0.1)' };
-            else if (activeTheme === 'sakura') dataset = { ...dataset, borderColor: '#ff69b4', backgroundColor: 'rgba(255,105,180,0.1)' };
             else if (activeTheme === 'light-glass') {
                 const colorMap = { usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
                 const c = colorMap[a.id] || '#3b82f6';
@@ -1439,11 +1402,11 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    animation: false, // غیرفعال کردن انیمیشن برای رفع لگ
+                    animation: false,
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
                         legend: { display: false },
-                        decimation: { enabled: true, algorithm: 'lttb', samples: 500 }, // بهینه سازی
+                        decimation: { enabled: true, algorithm: 'lttb', samples: 500 },
                         tooltip: {
                             titleFont: { family: 'Vazirmatn', size: 11 },
                             bodyFont: { family: 'Vazirmatn', size: 11 },
