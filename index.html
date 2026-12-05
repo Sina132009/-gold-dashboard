@@ -22,7 +22,7 @@
 
     <style>
         /* =========================================
-           THEMES & VARIABLES (تم‌ها و متغیرها - بدون ساکورا و قهوه‌ای)
+           THEMES & VARIABLES
            ========================================= */
         :root, [data-theme="obsidian"] {
             --bg1: #000000; --bg2: #050505;
@@ -121,7 +121,6 @@
         [data-theme="obsidian"] body::before { background: radial-gradient(circle at 50% 0%, #111 0%, #000 70%); }
         [data-theme="neon"] body::before { background: radial-gradient(circle at 10% 0%, #3d0a6b, transparent 45%), radial-gradient(circle at 90% 10%, #00605a, transparent 40%), radial-gradient(circle at 50% 100%, #6b0a4a, transparent 45%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="glass"] body::before { background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.15), transparent 40%), radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.15), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); background-attachment: fixed; }
-        /* اصلاح پس زمینه تم روشن */
         [data-theme="light-glass"] body::before { background: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.05), transparent 40%), radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.05), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="cyberpunk"] body::before { background: linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="cyberpunk"] body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(0, 255, 204, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px); background-size: 30px 30px; mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%); -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%); }
@@ -334,9 +333,7 @@
         }
     </style>
 </head>
-<!-- data-theme رو از بادی برداشتم تا پیش‌فرض با جاوااسکریپت لود بشه و تداخلی پیش نیاد -->
 <body>
-    <!-- Drawer & Overlay -->
     <div class="drawer-overlay" id="drawerOverlay"></div>
     <div class="drawer" id="drawer">
         <div class="brand" style="margin-bottom: 30px;">
@@ -368,7 +365,6 @@
             <button class="theme-option" data-t="theme_oceanic" data-theme-val="oceanic">🌊 اقیانوس (Oceanic)</button>
             <button class="theme-option" data-t="theme_slate" data-theme-val="slate">🌌 اسلیت (Slate)</button>
             <button class="theme-option" data-t="theme_light_glass" data-theme-val="light-glass">☁️ شیشه‌ای روشن (Light Glass)</button>
-            <!-- تم‌های ساکورا و قهوه‌ای حذف شدند -->
         </div>
         
         <div class="divider"></div>
@@ -376,7 +372,6 @@
         <button class="btn" id="refreshBtn" data-t="refresh" style="margin-top: 20px; color: var(--accent);">↻ بروزرسانی داده‌ها</button>
     </div>
 
-    <!-- Compare Modal -->
     <div id="compareModal" class="modal">
         <div class="modal-content">
             <button class="modal-close" id="closeCompare">✖</button>
@@ -391,7 +386,6 @@
         </div>
     </div>
 
-    <!-- Main App -->
     <div class="app">
         <header>
             <div class="brand">
@@ -468,9 +462,6 @@
     <script>
         'use strict';
 
-        /* =========================================
-           DATA & CONSTANTS
-           ========================================= */
         const HISTORY_FILE_URLS = [
             './data/history.json',
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history.json'
@@ -486,7 +477,6 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
-        // مثقال طلا حذف شد
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
@@ -545,9 +535,6 @@
             }
         };
 
-        /* =========================================
-           STATE & VARIABLES
-           ========================================= */
         let lang = 'fa';
         let theme = 'obsidian'; 
         let activeTheme = 'obsidian'; 
@@ -588,9 +575,6 @@
             changeCache = {};
         }
 
-        /* =========================================
-           UTILITIES
-           ========================================= */
         function num(v, d = 0) {
             if (!Number.isFinite(Number(v))) return '---';
             return new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US', {
@@ -672,20 +656,24 @@
             return null;
         }
 
-        /* =========================================
-           STORAGE & SETTINGS
-           ========================================= */
         function loadSettings() {
             try {
                 const s = localStorage.getItem('mktLang');
                 if (s === 'fa' || s === 'en') lang = s;
                 
-                // حذف ساکورا و قهوه‌ای از لیست تم‌ها
                 const th = localStorage.getItem('mktTheme');
-                if (['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate', 'random'].includes(th)) theme = th;
-                activeTheme = theme;
-                // اعمال تم روی تگ html، نه body
-                document.documentElement.setAttribute('data-theme', theme);
+                const validThemes = ['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate', 'random'];
+                if (validThemes.includes(th)) theme = th;
+                
+                // تنظیم تم تصادفی هنگام لود
+                if (theme === 'random') {
+                    const availableThemes = ['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate'];
+                    activeTheme = availableThemes[Math.floor(Math.random() * availableThemes.length)];
+                } else {
+                    activeTheme = theme;
+                }
+                
+                document.documentElement.setAttribute('data-theme', activeTheme);
                 
                 const f = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
                 favorites = Array.isArray(f) ? f : [];
@@ -747,9 +735,6 @@
             } catch (e) {}
         }
 
-        /* =========================================
-           DATA PROCESSING
-           ========================================= */
         function getPrice(id) {
             const today = dayKey();
             if (selectedDate === today && prices[id] > 0) {
@@ -945,9 +930,6 @@
             return result;
         }
 
-        /* =========================================
-           FETCH & REFRESH
-           ========================================= */
         async function refreshPrices() {
             clearCaches();
             $('status').textContent = t('loading');
@@ -1051,9 +1033,6 @@
             if (!$('favPage').classList.contains('hidden')) renderFavorites();
         }
 
-        /* =========================================
-           UI UPDATERS
-           ========================================= */
         function updatePricesOnly() {
             for (const a of assets) {
                 const p = getPrice(a.id);
@@ -1126,9 +1105,6 @@
             });
         }
 
-        /* =========================================
-           CHARTING
-           ========================================= */
         const chartGlowPlugin = {
             id: 'chartGlow',
             beforeDatasetDraw(chart, args, options) {
@@ -1170,7 +1146,7 @@
             chartInstance.options.scales.y.ticks.color = tc;
 
             if (themeName === 'light-glass') {
-                const colorMap = { usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
+                const colorMap = { usd: '#3b82f6', usdt: '#10b981', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
                 const themeColor = colorMap[a.id] || '#3b82f6';
                 
                 const fillGradient = ctx.createLinearGradient(0, 0, 0, 190);
@@ -1389,7 +1365,7 @@
             else if (activeTheme === 'oceanic') dataset = { ...dataset, borderColor: '#64ffda', backgroundColor: 'rgba(100,255,218,0.1)' };
             else if (activeTheme === 'slate') dataset = { ...dataset, borderColor: '#b48ead', backgroundColor: 'rgba(180,142,173,0.1)' };
             else if (activeTheme === 'light-glass') {
-                const colorMap = { usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
+                const colorMap = { usd: '#3b82f6', usdt: '#10b981', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
                 const c = colorMap[a.id] || '#3b82f6';
                 dataset = { ...dataset, borderColor: c, backgroundColor: c + '20' };
             }
@@ -1452,9 +1428,6 @@
             updateChartTheme(newChart, a, isUp);
         }
 
-        /* =========================================
-           RENDERERS
-           ========================================= */
         function showSkeletons() {
             const grid = $('gridMain');
             if (!grid || grid.children.length > 0) return;
@@ -1693,9 +1666,6 @@
             });
         }
 
-        /* =========================================
-           CALCULATOR & SEARCH & COMPARE
-           ========================================= */
         function fillAddSelect() {
             const s = $('addAsset');
             if (!s) return;
@@ -1865,9 +1835,6 @@
             });
         }
 
-        /* =========================================
-           INIT & EVENTS
-           ========================================= */
         function initEvents() {
             const datePicker = $('datePicker');
             if (datePicker) {
@@ -1889,9 +1856,20 @@
             $('themeToggleBtn').onclick = () => $('themeList').classList.toggle('hidden');
             document.querySelectorAll('.theme-option').forEach(btn => {
                 btn.onclick = () => {
-                    theme = btn.dataset.themeVal;
-                    activeTheme = theme;
-                    document.documentElement.setAttribute('data-theme', theme);
+                    let selectedTheme = btn.dataset.themeVal;
+                    
+                    // منطق انتخاب تم تصادفی
+                    if (selectedTheme === 'random') {
+                        const availableThemes = ['obsidian', 'neon', 'glass', 'light-glass', 'cyberpunk', 'oceanic', 'slate'];
+                        selectedTheme = availableThemes[Math.floor(Math.random() * availableThemes.length)];
+                        theme = 'random'; // ذخیره وضعیت رندوم برای دفعات بعد
+                        activeTheme = selectedTheme;
+                    } else {
+                        theme = selectedTheme;
+                        activeTheme = theme;
+                    }
+                    
+                    document.documentElement.setAttribute('data-theme', activeTheme);
                     localStorage.setItem('mktTheme', theme);
                     
                     document.querySelectorAll('.theme-option').forEach(b => b.classList.remove('active-theme'));
