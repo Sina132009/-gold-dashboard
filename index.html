@@ -10,7 +10,6 @@
     <meta property="og:url" content="https://sina132009.github.io/">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- PWA Configurations -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ffffff">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -116,41 +115,26 @@
         }
 
         /* =========================================
-           ATMOSPHERE & BACKGROUNDS (پس‌زمینه‌ها)
+           ATMOSPHERE & BACKGROUNDS
            ========================================= */
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
         body {
-            min-height: 100vh;
-            color: var(--txt);
-            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-            background: var(--bg1);
-            transition: background 0.5s, color 0.3s;
-            overflow-x: hidden;
-            position: relative;
+            min-height: 100vh; color: var(--txt); font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: var(--bg1); transition: background 0.5s, color 0.3s; overflow-x: hidden; position: relative;
         }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            transition: all 0.5s;
-        }
-
+        body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; transition: all 0.5s; }
         [data-theme="obsidian"] body::before { background: radial-gradient(circle at 50% 0%, #111 0%, #000 70%); }
-        [data-theme="light-glass"] body::before { background: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.05), transparent 40%), radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.05), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
+        [data-theme="light-glass"] body::before { background: radial-gradient(circle at 10% 10%, rgba(59,130,246,0.05), transparent 40%), radial-gradient(circle at 90% 90%, rgba(16,185,129,0.05), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
         [data-theme="neon"] body::before { background: radial-gradient(circle at 10% 0%, #3d0a6b, transparent 45%), radial-gradient(circle at 90% 10%, #00605a, transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
-        [data-theme="glass"] body::before { background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.15), transparent 40%), radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.15), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); background-attachment: fixed; }
+        [data-theme="glass"] body::before { background: radial-gradient(circle at 15% 10%, rgba(56,189,248,0.15), transparent 40%), radial-gradient(circle at 85% 90%, rgba(168,85,247,0.15), transparent 40%), linear-gradient(160deg, var(--bg1), var(--bg2)); background-attachment: fixed; }
         [data-theme="cyberpunk"] body::before { background: linear-gradient(160deg, var(--bg1), var(--bg2)); }
-        [data-theme="oceanic"] body::before { background: radial-gradient(circle at 50% -20%, rgba(100, 255, 218, 0.15) 0%, transparent 60%), radial-gradient(circle at 10% 80%, rgba(0, 180, 216, 0.1) 0%, transparent 50%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
-        [data-theme="slate"] body::before { background: radial-gradient(at 0% 0%, rgba(180, 142, 173, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(143, 188, 187, 0.15) 0px, transparent 50%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
-        [data-theme="coffee"] body::before { background: radial-gradient(circle at 20% 0%, rgba(216, 67, 21, 0.08) 0%, transparent 40%), radial-gradient(circle at 80% 100%, rgba(139, 90, 43, 0.08) 0%, transparent 40%), linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
-        [data-theme="sakura"] body::before { background: radial-gradient(circle at 10% 20%, rgba(255, 105, 180, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(147, 112, 219, 0.15) 0%, transparent 40%), linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
+        [data-theme="oceanic"] body::before { background: radial-gradient(circle at 50% -20%, rgba(100,255,218,0.15) 0%, transparent 60%), radial-gradient(circle at 10% 80%, rgba(0,180,216,0.1) 0%, transparent 50%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
+        [data-theme="slate"] body::before { background: radial-gradient(at 0% 0%, rgba(180,142,173,0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(143,188,187,0.15) 0px, transparent 50%), linear-gradient(160deg, var(--bg1), var(--bg2)); }
+        [data-theme="coffee"] body::before { background: radial-gradient(circle at 20% 0%, rgba(216,67,21,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 100%, rgba(139,90,43,0.08) 0%, transparent 40%), linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
+        [data-theme="sakura"] body::before { background: radial-gradient(circle at 10% 20%, rgba(255,105,180,0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(147,112,219,0.15) 0%, transparent 40%), linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
 
         /* =========================================
-           BASE UI STYLES (استایل‌های پایه)
+           BASE UI STYLES
            ========================================= */
         .skeleton { background: #222; background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; color: transparent !important; pointer-events: none; }
         [data-theme="light-glass"] .skeleton, [data-theme="coffee"] .skeleton, [data-theme="sakura"] .skeleton { background: #e2e8f0; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; }
@@ -179,23 +163,21 @@
         .brand p { font-size: 11px; color: var(--muted); margin-top: 2px; }
         .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         
-        .btn { padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card1); color: var(--txt); cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 13px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .btn { padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card1); color: var(--txt); cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 13px; backdrop-filter: blur(10px); }
         .btn:hover { filter: brightness(1.1); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
         .btn-icon { font-size: 20px; padding: 8px 12px; }
 
-        /* Date Picker */
         .date-picker-wrap { display: flex; align-items: center; gap: 8px; background: var(--card1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); }
         .date-picker-wrap label { font-size: 13px; color: var(--muted); font-weight: 600; }
         .date-picker-wrap input { border: none; background: transparent; color: var(--txt); font-family: inherit; font-size: 13px; outline: none; font-weight: 600; cursor: pointer; }
 
         .search-wrap { position: relative; margin-bottom: 15px; width: 100%; max-width: 400px; }
-        .search-input { width: 100%; padding: 12px 40px 12px 15px; border-radius: 12px; border: 1px solid var(--line); background: var(--card1); color: var(--txt); font-family: inherit; font-size: 14px; outline: none; transition: 0.2s; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); }
+        .search-input { width: 100%; padding: 12px 40px 12px 15px; border-radius: 12px; border: 1px solid var(--line); background: var(--card1); color: var(--txt); font-family: inherit; font-size: 14px; outline: none; transition: 0.2s; }
+        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
         .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; pointer-events: none; }
 
-        .drawer { position: fixed; top: 0; right: -280px; width: 280px; height: 100vh; background: var(--card1); border-left: 1px solid var(--line); transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000; display: flex; flex-direction: column; padding: 20px; padding-bottom: 30px; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1); overflow-y: auto; overflow-x: hidden; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .drawer { position: fixed; top: 0; right: -280px; width: 280px; height: 100vh; background: var(--card1); border-left: 1px solid var(--line); transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000; display: flex; flex-direction: column; padding: 20px; padding-bottom: 30px; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1); overflow-y: auto; overflow-x: hidden; backdrop-filter: blur(20px); }
         .drawer.open { right: 0; }
-        
         .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(5px); }
         .drawer-overlay.open { opacity: 1; pointer-events: auto; }
         
@@ -209,11 +191,10 @@
         .theme-option:hover { background: rgba(0, 0, 0, 0.05); color: var(--txt); }
         .theme-option.active-theme { border-color: var(--accent); color: var(--accent); font-weight: bold; background: rgba(0, 0, 0, 0.02); }
 
-        .status { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card2); backdrop-filter: blur(10px); }
+        .status { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card2); }
         .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
         .dot.bad { background: var(--red); box-shadow: 0 0 8px var(--red); }
         
-        /* Grid Layout - Now shows ALL charts */
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         @media(max-width: 800px) { .grid { grid-template-columns: 1fr; } }
 
@@ -260,15 +241,11 @@
     </style>
 </head>
 <body data-theme="light-glass">
-    <!-- Drawer & Overlay -->
     <div class="drawer-overlay" id="drawerOverlay"></div>
     <div class="drawer" id="drawer">
         <div class="brand" style="margin-bottom: 30px;">
             <div class="logo">P</div>
-            <div>
-                <h1 data-t="title">پالس</h1>
-                <p data-t="subtitle">نبض بازار</p>
-            </div>
+            <div><h1 data-t="title">پالس</h1><p data-t="subtitle">نبض بازار</p></div>
         </div>
         
         <button class="btn active" id="homeBtn" data-t="home">📊 صفحه اصلی</button>
@@ -276,9 +253,7 @@
         <button class="btn" id="calcBtn" data-t="calc">🧮 ماشین‌حساب</button>
         <button class="btn" id="assetsBtn" data-t="assets">💼 دارایی‌ها</button>
         
-        <a href="pulse.apk" download class="btn" style="color: var(--green); font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 8px; border: 1px solid var(--green); margin-top: 5px;">
-            📥 نصب اپلیکیشن (اندروید)
-        </a>
+        <a href="pulse.apk" download class="btn" style="color: var(--green); font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 8px; border: 1px solid var(--green); margin-top: 5px;">📥 نصب اپلیکیشن (اندروید)</a>
 
         <div class="divider"></div>
         
@@ -299,7 +274,6 @@
         <button class="btn" id="refreshBtn" data-t="refresh" style="margin-top: 20px; color: var(--accent);">↻ بروزرسانی داده‌ها</button>
     </div>
 
-    <!-- Compare Modal -->
     <div id="compareModal" class="modal">
         <div class="modal-content">
             <button class="modal-close" id="closeCompare">✖</button>
@@ -314,18 +288,13 @@
         </div>
     </div>
 
-    <!-- Main App -->
     <div class="app">
         <header>
             <div class="brand">
                 <div class="logo">P</div>
-                <div>
-                    <h1 data-t="title">پالس</h1>
-                    <p data-t="subtitle">نبض بازار</p>
-                </div>
+                <div><h1 data-t="title">پالس</h1><p data-t="subtitle">نبض بازار</p></div>
             </div>
             <div class="actions">
-                <!-- Date Picker added here -->
                 <div class="date-picker-wrap">
                     <label for="datePicker">📅 تاریخ:</label>
                     <input type="date" id="datePicker">
@@ -340,18 +309,15 @@
             <input type="text" id="searchInput" class="search-input" placeholder="جستجوی دارایی (مثلا: دلار، تتر، طلا...)" autocomplete="off">
         </div>
 
-        <!-- Main Page: All charts rendered here -->
         <div id="homePage">
             <div class="grid" id="gridMain"></div>
         </div>
         
-        <!-- Favorites Page -->
         <div id="favPage" class="hidden">
             <h2 data-t="favsTitle" style="margin-bottom: 15px;">⭐ علاقه‌مندی‌ها</h2>
             <div class="grid" id="gridFavorites"></div>
         </div>
         
-        <!-- Calculator Page -->
         <section class="hidden" id="calcPage">
             <h2 data-t="calcTitle">ماشین‌حساب قیمت</h2>
             <p data-t="calcSub" style="font-size: 12px; color: var(--muted); margin-bottom: 16px;">مقدار، واحد ورودی و واحد خروجی را انتخاب کن.</p>
@@ -365,7 +331,6 @@
             </div>
         </section>
         
-        <!-- Assets Page -->
         <section class="hidden" id="assetsPage">
             <h2 data-t="assetsTitle">دارایی‌های من</h2>
             <p data-t="assetsSub" style="font-size: 12px; color: var(--muted); margin-bottom: 16px;">دارایی‌ها و مقدارشان را وارد کن تا ارزش روزشان محاسبه شود.</p>
@@ -391,23 +356,9 @@
     <script>
         'use strict';
 
-        /* =========================================
-           DATA & CONSTANTS (داده‌ها و ثابت‌ها)
-           ========================================= */
-        const HISTORY_URLS = [
-            './data/history/',
-            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history/'
-        ];
-        
-        const GITHUB_URLS_PRICES = [
-            './data/latest-prices.json',
-            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/latest-prices.json'
-        ];
-        
-        const GITHUB_URLS_INTRADAY = [
-            './data/intraday.json',
-            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
-        ];
+        const HISTORY_URLS = ['./data/history/', 'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history/'];
+        const GITHUB_URLS_PRICES = ['./data/latest-prices.json', 'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/latest-prices.json'];
+        const GITHUB_URLS_INTRADAY = ['./data/intraday.json', 'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'];
 
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
@@ -454,9 +405,6 @@
             }
         };
 
-        /* =========================================
-           STATE & VARIABLES (متغیرهای وضعیت)
-           ========================================= */
         let lang = 'fa';
         let theme = 'light-glass'; 
         let activeTheme = 'light-glass'; 
@@ -466,15 +414,12 @@
         let remoteIntraday = {};
         let ranges = {};
         let charts = {};
-        let sources = {};
         let holdings = [];
         let favorites = [];
         let selectedForCompare = [];
         let compareChartInstance = null;
         let compareRange = 'daily';
-        let prevPrices = {};
         
-        // تاریخ پیش‌فرض: امروز
         let selectedDate = new Date().toISOString().split('T')[0];
 
         const INTRADAY_KEY = 'mktDashV29';
@@ -497,20 +442,13 @@
             changeCache = {};
         }
 
-        /* =========================================
-           UTILITIES (توابع کمکی)
-           ========================================= */
         function num(v, d = 0) {
             if (!Number.isFinite(Number(v))) return '---';
-            return new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US', {
-                maximumFractionDigits: d
-            }).format(Number(v));
+            return new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US', { maximumFractionDigits: d }).format(Number(v));
         }
 
         function esc(s) {
-            return String(s ?? '').replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
         function parseTime(v) {
@@ -524,9 +462,7 @@
         }
 
         function dayKey(time = Date.now()) {
-            const p = new Intl.DateTimeFormat('en-US', {
-                timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit'
-            }).formatToParts(new Date(time));
+            const p = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(time));
             const g = x => p.find(y => y.type === x)?.value || '00';
             return `${g('year')}-${g('month')}-${g('day')}`;
         }
@@ -536,11 +472,7 @@
         }
 
         function isTehranMidnight(time) {
-            const d = new Date(time);
-            const tTime = d.toLocaleTimeString('en-US', {
-                timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false
-            });
-            return tTime === '00:00';
+            return new Date(time).toLocaleTimeString('en-US', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }) === '00:00';
         }
 
         function getLabel(p, mode) {
@@ -548,15 +480,10 @@
             const d = new Date(p.time);
             if (isNaN(d.getTime())) return '---';
             if (mode === 'daily') {
-                const hh = String(d.getHours()).padStart(2, '0');
-                const mm = String(d.getMinutes()).padStart(2, '0');
-                return `${hh}:${mm}`;
+                return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
             }
             if (p.date) return p.date;
-            const yyyy = d.getFullYear();
-            const mm = String(d.getMonth() + 1).padStart(2, '0');
-            const dd = String(d.getDate()).padStart(2, '0');
-            return `${yyyy}/${mm}/${dd}`;
+            return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
         }
 
         async function fetchJson(url, tm = 5000) {
@@ -566,9 +493,7 @@
                 const r = await fetch(url, { cache: 'no-store', signal: c.signal });
                 if (!r.ok) throw 0;
                 return await r.json();
-            } finally {
-                clearTimeout(id);
-            }
+            } finally { clearTimeout(id); }
         }
 
         async function fetchFirstSuccess(urls, tm = 5000) {
@@ -581,9 +506,6 @@
             return null;
         }
 
-        /* =========================================
-           STORAGE & SETTINGS
-           ========================================= */
         function loadSettings() {
             try {
                 const s = localStorage.getItem('mktLang');
@@ -602,9 +524,7 @@
                 
                 const hd = JSON.parse(localStorage.getItem(HOLDINGS_KEY) || '[]');
                 holdings = Array.isArray(hd) ? hd.filter(h => h && h.id && assets.some(a => a.id === h.id) && Number(h.qty) > 0) : [];
-            } catch (e) {
-                favorites = [];
-            }
+            } catch (e) { favorites = []; }
         }
 
         function loadIntraday() {
@@ -624,9 +544,7 @@
                         return null;
                     }).filter(p => p && dayKey(p.time) === today);
                 }
-            } catch (e) {
-                intraday = {};
-            }
+            } catch (e) { intraday = {}; }
         }
 
         function saveIntraday() {
@@ -649,19 +567,13 @@
         }
 
         function saveHoldings() {
-            try {
-                localStorage.setItem(HOLDINGS_KEY, JSON.stringify(holdings));
-            } catch (e) {}
+            try { localStorage.setItem(HOLDINGS_KEY, JSON.stringify(holdings)); } catch (e) {}
         }
 
-        /* =========================================
-           DATA PROCESSING
-           ========================================= */
         function getPrice(id) {
             const today = dayKey();
-            if (selectedDate === today && prices[id] > 0) {
-                return prices[id];
-            }
+            if (selectedDate === today && prices[id] > 0) return prices[id];
+            
             const h = history[id] || [];
             const cutoff = getEndOfSelectedDate();
             for (let i = h.length - 1; i >= 0; i--) {
@@ -772,8 +684,7 @@
         function getMergedRawPoints(id, days) {
             const selectedCutoff = getEndOfSelectedDate();
             const cutoff = selectedCutoff - days * 86400000;
-            const all = history[id] || [];
-            return all.filter(p => p.time >= cutoff && p.time <= selectedCutoff).sort((a, b) => a.time - b.time);
+            return (history[id] || []).filter(p => p.time >= cutoff && p.time <= selectedCutoff).sort((a, b) => a.time - b.time);
         }
 
         function pointsFor(id, overrideMode) {
@@ -834,20 +745,27 @@
             return result;
         }
 
-        /* =========================================
-           FETCH & REFRESH
-           ========================================= */
         async function refreshPrices() {
             clearCaches();
             $('status').textContent = t('loading');
             try {
                 let data = await fetchFirstSuccess(GITHUB_URLS_PRICES);
+                let intraData = await fetchFirstSuccess(GITHUB_URLS_INTRADAY);
+                
+                if (intraData) {
+                    if (intraData.days) remoteIntraday = intraData.days;
+                    else if (intraData.date && intraData.data) remoteIntraday = { [intraData.date]: intraData.data };
+                    else {
+                        let isDirectMap = true;
+                        for (const k in intraData) { if (!Array.isArray(intraData[k])) { isDirectMap = false; break; } }
+                        if (isDirectMap) remoteIntraday = { [dayKey()]: intraData };
+                        else remoteIntraday = intraData;
+                    }
+                }
                 
                 if (data && data.prices && Object.keys(data.prices).length > 0) {
                     const updatedAt = Date.now();
-                    for (const k of Object.keys(prices)) {
-                        if (k.startsWith('_')) delete prices[k];
-                    }
+                    for (const k of Object.keys(prices)) { if (k.startsWith('_')) delete prices[k]; }
                     Object.assign(prices, data.prices);
                     for (const a of assets) {
                         const p = data.prices[a.id];
@@ -911,9 +829,6 @@
             if (!$('favPage').classList.contains('hidden')) renderFavorites();
         }
 
-        /* =========================================
-           UI UPDATERS & CHARTS
-           ========================================= */
         const chartGlowPlugin = {
             id: 'chartGlow',
             beforeDatasetDraw(chart, args, options) {
@@ -928,9 +843,7 @@
             },
             afterDatasetDraw(chart, args, options) {
                 const currentTheme = document.documentElement.getAttribute('data-theme');
-                if (currentTheme === 'cyberpunk' || currentTheme === 'oceanic' || currentTheme === 'sakura') {
-                    chart.ctx.restore();
-                }
+                if (currentTheme === 'cyberpunk' || currentTheme === 'oceanic' || currentTheme === 'sakura') { chart.ctx.restore(); }
             }
         };
         Chart.register(chartGlowPlugin);
@@ -985,11 +898,11 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    animation: false, // غیرفعال کردن انیمیشن برای رفع لگ
+                    animation: false, // غیرفعال کردن انیمیشن
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
                         legend: { display: false },
-                        decimation: { enabled: true, algorithm: 'lttb', samples: 500 }, // بهینه‌سازی داده‌های حجیم
+                        decimation: { enabled: true, algorithm: 'lttb', samples: 500 }, // بهینه‌سازی
                         tooltip: {
                             titleFont: { family: 'Vazirmatn', size: 11 },
                             bodyFont: { family: 'Vazirmatn', size: 11 },
@@ -1122,7 +1035,6 @@
             grid.innerHTML = sk + sk + sk + sk;
         }
 
-        // رندر کردن صفحه اصلی (همه نمودارها)
         function renderMain() {
             const grid = $('gridMain');
             if (!grid) return;
@@ -1130,8 +1042,6 @@
             if (!grid.children.length || grid.innerHTML.includes('skeleton')) {
                 grid.innerHTML = assets.map(a => fullCardHTML(a, 'main-')).join('');
                 bindRanges(grid, 'main-');
-                
-                // رسم نمودارها با تاخیر برای جلوگیری از فریز شدن
                 let i = 0;
                 function drawNext() {
                     if (i >= assets.length) return;
@@ -1173,15 +1083,62 @@
             }, 10);
         }
 
-        /* =========================================
-           EVENTS & INIT
-           ========================================= */
+        function drawCompareChart() {
+            if (compareChartInstance) { compareChartInstance.destroy(); compareChartInstance = null; }
+            const a1 = assets.find(x => x.id === selectedForCompare[0]);
+            const a2 = assets.find(x => x.id === selectedForCompare[1]);
+            if (!a1 || !a2) return;
+            
+            $('compareTitle').textContent = `${nm(a1)} vs ${nm(a2)}`;
+            
+            const pts1 = pointsFor(a1.id, compareRange);
+            const pts2 = pointsFor(a2.id, compareRange);
+            
+            if (pts1.length === 0 || pts2.length === 0) {
+                alert("داده کافی برای مقایسه وجود ندارد.");
+                return;
+            }
+            
+            const labels1 = pts1.map(p => getLabel(p, compareRange));
+            const labels2 = pts2.map(p => getLabel(p, compareRange));
+            
+            const data1 = pts1.map(p => p.close || p.price);
+            const data2 = pts2.map(p => p.close || p.price);
+            
+            const allVals = [...data1, ...data2];
+            let yMin = Math.min(...allVals), yMax = Math.max(...allVals);
+            if (yMin === yMax) { yMin *= .99; yMax *= 1.01; }
+            const pad = (yMax - yMin) * .1; yMin -= pad; yMax += pad;
+
+            const ctx = $('compareChart').getContext('2d');
+            compareChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels1.length > labels2.length ? labels1 : labels2,
+                    datasets: [
+                        { label: nm(a1), data: data1, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 2, pointRadius: 0, tension: 0.3 },
+                        { label: nm(a2), data: data2, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', borderWidth: 2, pointRadius: 0, tension: 0.3 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    plugins: {
+                        legend: { labels: { color: activeTheme === 'light-glass' ? '#1e293b' : '#fff', font: { family: 'Vazirmatn' } } },
+                        decimation: { enabled: true, algorithm: 'lttb', samples: 500 }
+                    },
+                    scales: {
+                        x: { display: false },
+                        y: { min: yMin, max: yMax, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { color: '#888' } }
+                    }
+                }
+            });
+        }
+
         function initEvents() {
-            // Date Picker
             const datePicker = $('datePicker');
             if (datePicker) {
                 datePicker.value = selectedDate;
-                datePicker.max = dayKey(); // حداکثر تاریخ = امروز
+                datePicker.max = dayKey();
                 datePicker.addEventListener('change', (e) => {
                     selectedDate = e.target.value || dayKey();
                     clearCaches();
@@ -1213,35 +1170,10 @@
                 };
             });
             
-            $('homeBtn').onclick = () => {
-                $('homePage').classList.remove('hidden');
-                $('favPage').classList.add('hidden');
-                $('calcPage').classList.add('hidden');
-                $('assetsPage').classList.add('hidden');
-                $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
-            };
-            $('favBtn').onclick = () => {
-                $('homePage').classList.add('hidden');
-                $('favPage').classList.remove('hidden');
-                $('calcPage').classList.add('hidden');
-                $('assetsPage').classList.add('hidden');
-                $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
-                renderFavorites();
-            };
-            $('calcBtn').onclick = () => {
-                $('homePage').classList.add('hidden');
-                $('favPage').classList.add('hidden');
-                $('calcPage').classList.remove('hidden');
-                $('assetsPage').classList.add('hidden');
-                $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
-            };
-            $('assetsBtn').onclick = () => {
-                $('homePage').classList.add('hidden');
-                $('favPage').classList.add('hidden');
-                $('calcPage').classList.add('hidden');
-                $('assetsPage').classList.remove('hidden');
-                $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
-            };
+            $('homeBtn').onclick = () => { $('homePage').classList.remove('hidden'); $('favPage').classList.add('hidden'); $('calcPage').classList.add('hidden'); $('assetsPage').classList.add('hidden'); $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open'); };
+            $('favBtn').onclick = () => { $('homePage').classList.add('hidden'); $('favPage').classList.remove('hidden'); $('calcPage').classList.add('hidden'); $('assetsPage').classList.add('hidden'); $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open'); renderFavorites(); };
+            $('calcBtn').onclick = () => { $('homePage').classList.add('hidden'); $('favPage').classList.add('hidden'); $('calcPage').classList.remove('hidden'); $('assetsPage').classList.add('hidden'); $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open'); };
+            $('assetsBtn').onclick = () => { $('homePage').classList.add('hidden'); $('favPage').classList.add('hidden'); $('calcPage').classList.add('hidden'); $('assetsPage').classList.remove('hidden'); $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open'); };
 
             $('searchInput').addEventListener('input', (e) => {
                 const q = e.target.value.toLowerCase().trim();
@@ -1250,14 +1182,12 @@
                     if (!aId) return;
                     const a = assets.find(x => x.id === aId);
                     if (a) {
-                        if (a.fa.toLowerCase().includes(q) || a.en.toLowerCase().includes(q) || a.symbol.toLowerCase().includes(q)) {
-                            card.style.display = '';
-                        } else card.style.display = 'none';
+                        if (a.fa.toLowerCase().includes(q) || a.en.toLowerCase().includes(q) || a.symbol.toLowerCase().includes(q)) card.style.display = '';
+                        else card.style.display = 'none';
                     }
                 });
             });
 
-            // Event delegation for stars and compares
             document.body.addEventListener('click', (e) => {
                 if (e.target.classList.contains('star-btn')) {
                     const id = e.target.dataset.id;
@@ -1267,12 +1197,34 @@
                     localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
                     e.target.classList.toggle('active');
                 }
+                if (e.target.classList.contains('cmp-btn')) {
+                    const id = e.target.dataset.id;
+                    const idx = selectedForCompare.indexOf(id);
+                    if (idx > -1) selectedForCompare.splice(idx, 1);
+                    else {
+                        if (selectedForCompare.length >= 2) selectedForCompare.shift();
+                        selectedForCompare.push(id);
+                    }
+                    document.querySelectorAll('.cmp-btn').forEach(b => b.classList.toggle('active-cmp', selectedForCompare.includes(b.dataset.id)));
+                    if (selectedForCompare.length === 2) {
+                        $('compareModal').classList.add('open');
+                        document.querySelectorAll('.compare-ranges .range').forEach(btn => btn.classList.toggle('active', btn.dataset.r === compareRange));
+                        drawCompareChart();
+                    }
+                }
             });
 
-            $('refreshBtn').onclick = () => {
-                refreshPrices();
-                $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open');
-            };
+            $('closeCompare').onclick = () => { $('compareModal').classList.remove('open'); selectedForCompare = []; document.querySelectorAll('.cmp-btn').forEach(b => b.classList.remove('active-cmp')); };
+            document.querySelectorAll('.compare-ranges .range').forEach(btn => {
+                btn.onclick = () => {
+                    compareRange = btn.dataset.r;
+                    document.querySelectorAll('.compare-ranges .range').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    drawCompareChart();
+                };
+            });
+
+            $('refreshBtn').onclick = () => { refreshPrices(); $('drawer').classList.remove('open'); $('drawerOverlay').classList.remove('open'); };
         }
 
         function init() {
