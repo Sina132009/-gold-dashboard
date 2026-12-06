@@ -3,14 +3,14 @@
   "COIN_HALF": 139000000.0,
   "COIN_QUARTER": 75500000.0,
   "OUNCE": 3794.92,
-  "USDT_IRR": 299257.0,
+  "USDT_IRR": 299375.0,
   "USD_IRR_FREE": 295300.0,
   "changes": {
     "COIN_FULL": 0.0,
     "COIN_HALF": 0.0,
     "COIN_QUARTER": 0.0,
     "OUNCE": 0.0,
-    "USDT_IRR": 1.34,
+    "USDT_IRR": 1.38,
     "USD_IRR_FREE": 0.0,
     "coin_bahar": 0.0,
     "coin_full": 0.0,
@@ -21,7 +21,7 @@
     "mazaneh": -0.49,
     "mazaneh_global": 0.0,
     "usd": 0.0,
-    "usdt": 1.34
+    "usdt": 1.38
   },
   "coin_bahar": 258000000.0,
   "coin_full": 264000000.0,
@@ -39,7 +39,7 @@
     "COIN_HALF": 139000000.0,
     "COIN_QUARTER": 75500000.0,
     "OUNCE": 3794.92,
-    "USDT_IRR": 299257.0,
+    "USDT_IRR": 299375.0,
     "USD_IRR_FREE": 295300.0,
     "coin_bahar": 258000000.0,
     "coin_full": 264000000.0,
@@ -50,9 +50,9 @@
     "mazaneh": 111005000.0,
     "mazaneh_global": 117047732.0,
     "usd": 295300.0,
-    "usdt": 299257.0
+    "usdt": 299375.0
   },
-  "updated_at": "2026-12-05T21:57:36Z",
+  "updated_at": "2026-12-06T02:57:36Z",
   "usd": 295300.0,
-  "usdt": 299257.0
+  "usdt": 299375.0
 }
