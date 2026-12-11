@@ -470,6 +470,13 @@
             'https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/history/'
         ];
         
+        // آدرس فایل کلی تاریخچه
+        const HISTORY_SINGLE_FILE_URLS = [
+            './data/history.json',
+            'https://raw.githubusercontent.com/sina132009/-gold-dashboard/main/data/history.json',
+            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history.json'
+        ];
+        
         const LATEST_PRICES_URLS = [
             './data/latest-prices.json',
             'https://raw.githubusercontent.com/sina132009/-gold-dashboard/main/data/latest-prices.json',
@@ -482,7 +489,6 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
-        // تون کوین حذف شد
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
@@ -570,9 +576,9 @@
 
         const INTRADAY_KEY = 'mktDashV29';
         const HOLDINGS_KEY = 'mktDashHoldingsV2';
-        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV35';
+        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV36';
         const FAVORITES_KEY = 'pulseFavoritesV27';
-        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV6';
+        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV7';
 
         const $ = id => document.getElementById(id);
         const t = k => words[lang][k] || k;
@@ -923,16 +929,20 @@
                     result = all.filter(p => dayKey(p.time) === selectedDate);
                 }
             } else if (mode === 'weekly') {
-                const merged = getMergedRawPoints(id, 7);
+                let merged = getMergedRawPoints(id, 7);
+                if (merged.length === 0) merged = all; // اگر دیتای هفته نبود، از کل دیتا استفاده کن
                 if (merged.length > 0) result = sampleByDay(merged, 7);
             } else if (mode === 'monthly') {
-                const merged = getMergedRawPoints(id, 30);
+                let merged = getMergedRawPoints(id, 30);
+                if (merged.length === 0) merged = all;
                 if (merged.length > 0) result = sampleByDay(merged, 30);
             } else if (mode === 'yearly') {
-                const merged = getMergedRawPoints(id, 365);
+                let merged = getMergedRawPoints(id, 365);
+                if (merged.length === 0) merged = all;
                 if (merged.length > 0) result = sampleByStep(merged, Math.max(1, Math.floor(merged.length / 24)));
             } else if (mode === 'all') {
-                const merged = getMergedRawPoints(id, 3650);
+                let merged = getMergedRawPoints(id, 3650);
+                if (merged.length === 0) merged = all;
                 if (merged.length > 0) result = sampleByStep(merged, Math.ceil(merged.length / 120));
             } else {
                 result = all;
@@ -1018,12 +1028,30 @@
                 return;
             }
             
+            // دریافت فایل کلی تاریخچه (که اسکریپت پایتون جدید می‌سازد)
+            let singleHistoryData = null;
+            try {
+                singleHistoryData = await fetchFirstSuccess(HISTORY_SINGLE_FILE_URLS, 5000);
+            } catch(e) {}
+            
             const promises = assets.map(async (a) => {
-                let bestPts = history[a.id] || null;
+                let bestPts = history[a.id] || [];
+                
+                // 1. خواندن از فایل کلی history.json
+                if (singleHistoryData && singleHistoryData[a.symbol]) {
+                    const pts = singleHistoryData[a.symbol].map(p => {
+                        const parts = p.date.split('-');
+                        const time = parts.length === 3 ? new Date(parts[0], parts[1]-1, parts[2], 12, 0, 0).getTime() : parseTime(p.date);
+                        return { time, close: p.price, date: p.date };
+                    }).filter(p => Number.isFinite(p.time) && p.close > 0).sort((a, b) => a.time - b.time);
+                    if (pts.length > 0) bestPts = pts;
+                }
+                
+                // 2. خواندن از فایل‌های جداگانه (برای دیتای قدیمی‌تر که توی پوشه history هست)
                 for (const base of HISTORY_URLS) {
                     try {
                         const u = base + encodeURIComponent(a.symbol) + '.json';
-                        const pl = await fetchJson(u, 8000);
+                        const pl = await fetchJson(u, 3000);
                         const rows = Array.isArray(pl?.data) ? pl.data : (Array.isArray(pl) ? pl : []);
                         const pts = rows.map(r => ({
                             time: parseTime(r.t_tehran || r.t || r.timestamp || r.date),
@@ -1033,13 +1061,13 @@
                             high: Number(r.high ?? r.max ?? 0)
                         })).filter(p => Number.isFinite(p.time) && p.close > 0).sort((a, b) => a.time - b.time);
                         
-                        if (pts.length > 0) {
+                        if (pts.length > bestPts.length) {
                             bestPts = pts;
-                            break;
                         }
+                        if (pts.length > 0) break;
                     } catch (e) {}
                 }
-                if (bestPts) history[a.id] = bestPts;
+                if (bestPts.length > 0) history[a.id] = bestPts;
             });
 
             await Promise.all(promises);
@@ -1180,7 +1208,6 @@
                 chartInstance.data.datasets[0].borderColor = themeColor;
                 chartInstance.data.datasets[0].backgroundColor = fillGradient;
                 chartInstance.data.datasets[0].borderWidth = 3.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 4;
                 chartInstance.data.datasets[0].pointHoverBackgroundColor = '#fff';
                 chartInstance.data.datasets[0].pointHoverBorderColor = themeColor;
@@ -1194,7 +1221,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 4;
             } else if (themeName === 'oceanic') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1206,7 +1232,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 4;
             } else if (themeName === 'slate') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1218,7 +1243,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 4;
             } else if (themeName === 'glass') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1230,7 +1254,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 2.5;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 4;
             } else if (themeName === 'obsidian') {
                 const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
@@ -1242,7 +1265,6 @@
                 chartInstance.data.datasets[0].borderColor = lineGrad;
                 chartInstance.data.datasets[0].backgroundColor = fillGrad;
                 chartInstance.data.datasets[0].borderWidth = 3;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 4;
             } else { // neon
                 let color = isUp ? '#00e676' : '#ff1744';
@@ -1258,7 +1280,6 @@
                 chartInstance.data.datasets[0].borderColor = color;
                 chartInstance.data.datasets[0].backgroundColor = grad;
                 chartInstance.data.datasets[0].borderWidth = themeName === 'neon' ? 2.8 : 2.2;
-                chartInstance.data.datasets[0].pointRadius = 0;
                 chartInstance.data.datasets[0].pointHoverRadius = 4;
             }
 
@@ -1302,8 +1323,9 @@
             chartInstance.options.scales.y.min = yMin;
             chartInstance.options.scales.y.max = yMax;
             
+            // نمایش نقطه در صورت وجود 1 یا 2 داده (برای ارزهای جدید) و مخفی کردن در بقیه حالات
             chartInstance.data.datasets.forEach(ds => {
-                ds.pointRadius = 0; 
+                ds.pointRadius = pts.length <= 2 ? 4 : 0; 
             });
             
             chartInstance.options.plugins.tooltip.callbacks.title = function(items) {
@@ -1356,6 +1378,10 @@
                 chartInstance.options.scales.y.min = yMin;
                 chartInstance.options.scales.y.max = yMax;
                 
+                chartInstance.data.datasets.forEach(ds => {
+                    ds.pointRadius = pts.length <= 2 ? 4 : 0;
+                });
+                
                 chartInstance.options.plugins.tooltip.callbacks.title = function(items) {
                     if (!items.length) return '';
                     const idx = items[0].dataIndex;
@@ -1383,7 +1409,7 @@
             if (!cv) return;
             const ctx = cv.getContext('2d');
             
-            let dataset = { data: dataVals, fill: true, tension: .35, pointRadius: 0, pointHoverRadius: 4, spanGaps: true };
+            let dataset = { data: dataVals, fill: true, tension: .35, pointRadius: pts.length <= 2 ? 4 : 0, pointHoverRadius: 4, spanGaps: true };
             
             if (activeTheme === 'cyberpunk') dataset = { ...dataset, borderColor: '#00ffcc', backgroundColor: 'rgba(0,255,204,0.1)' };
             else if (activeTheme === 'oceanic') dataset = { ...dataset, borderColor: '#64ffda', backgroundColor: 'rgba(100,255,218,0.1)' };
