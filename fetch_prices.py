@@ -1,12 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Fetch gold/currency prices from Talasanj API and update dashboard data files.
-Saves:
-  - data/latest-prices.json  (current snapshot + change percentages)
-  - data/history.json        (daily history per item)
-"""
-
 import json
 import os
 import sys
@@ -19,29 +10,34 @@ from pathlib import Path
 API_URL = "https://talasanj.info/api/v1/prices"
 API_KEY = os.environ.get("TALASANJ_API_KEY", "").strip()
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 LATEST_FILE = DATA_DIR / "latest-prices.json"
 HISTORY_FILE = DATA_DIR / "history.json"
 
-# Map Talasanj API IDs -> dashboard IDs
-# این بخش مهم‌ترین تغییر است: نام‌ها را دقیقاً مثل نمودار سایت تنظیم کردیم
+# اضافه شدن ارزهای جدید به مپ اسکریپت پایتون
 ID_MAP = {
     "usd": "USD_IRR_FREE",
     "usdt": "USDT_IRR",
-    "gold18": "GOLD_18K",
-    "gold24": "GOLD_24K",
-    "coin_full": "COIN_FULL",
-    "coin_half": "COIN_HALF",
-    "coin_quarter": "COIN_QUARTER",
-    "ounce": "OUNCE",
-    "mesghal": "MESGHAL",
+    "eur": "EUR_IRR_FREE",
+    "aed": "AED_IRR",
+    "try": "TRY_IRR",
+    "cny": "CNY_IRR",
+    "gold18": "GOLD_18K_IRR",
+    "gold24": "GOLD_24K_IRR",
+    "coin_full": "COIN_EMAMI_IRR",
+    "coin_half": "COIN_HALF_IRR",
+    "coin_quarter": "COIN_QUARTER_IRR",
+    "btc": "BTC_USD",
+    "eth": "ETH_USD",
+    "ton": "TON_USD",
+    "silver": "SILVER_USD"
 }
 
 EXPECTED_IDS = [
-    "USD_IRR_FREE", "USDT_IRR", "GOLD_18K", "GOLD_24K",
-    "COIN_FULL", "COIN_HALF", "COIN_QUARTER",
-    "OUNCE", "MESGHAL",
+    "USD_IRR_FREE", "USDT_IRR", "EUR_IRR_FREE", "AED_IRR", "TRY_IRR", "CNY_IRR",
+    "GOLD_18K_IRR", "GOLD_24K_IRR", "COIN_EMAMI_IRR", "COIN_HALF_IRR", "COIN_QUARTER_IRR",
+    "BTC_USD", "ETH_USD", "TON_USD", "SILVER_USD"
 ]
 
 HEADERS = {
@@ -95,19 +91,16 @@ def extract_price(item):
         return float(item), 0.0
     if not isinstance(item, dict):
         return None, None
-
     price = item.get("price") or item.get("value") or item.get("p")
     try:
         price = float(price)
     except (TypeError, ValueError):
         return None, None
-
     change = item.get("change_pct") or item.get("vs_usd_pct") or item.get("change") or item.get("pct")
     try:
         change = float(change) if change is not None else 0.0
     except (TypeError, ValueError):
         change = 0.0
-
     return price, change
 
 def pick_source(payload):
@@ -146,16 +139,9 @@ def main():
         price, change = extract_price(item)
         if price is None:
             continue
-        
-        # ذخیره با نام اصلی (برای نمودار)
         our_id = ID_MAP.get(api_id, api_id)
         prices[our_id] = price
         changes[our_id] = change
-        
-        # برای اطمینان، نام‌های کوتاه (usd, usdt) را هم ذخیره می‌کنیم تا هیچ بخشی از سایت خراب نشود
-        if api_id in ["usd", "usdt", "gold18", "gold24", "coin_full"]:
-            prices[api_id] = price
-            changes[api_id] = change
 
     if not prices:
         raise RuntimeError("No prices parsed from API response")
@@ -163,7 +149,6 @@ def main():
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # ---- latest-prices.json ----
     latest = load_json(LATEST_FILE, {})
     if not isinstance(latest, dict):
         latest = {}
@@ -177,7 +162,6 @@ def main():
     save_json(LATEST_FILE, latest_out)
     print(f"[info] wrote prices to {LATEST_FILE}")
 
-    # ---- history.json ----
     history = load_json(HISTORY_FILE, {})
     if not isinstance(history, dict):
         history = {}
@@ -197,7 +181,7 @@ def main():
 
     save_json(HISTORY_FILE, history)
     print(f"[info] updated history")
-    print(f"[info] USD={prices.get('USD_IRR_FREE')} USDT={prices.get('USDT_IRR')}")
+    print(f"[info] Done.")
 
 if __name__ == "__main__":
     try:
