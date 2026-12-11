@@ -462,9 +462,6 @@
     <script>
         'use strict';
 
-        /* =========================================
-           اصلاح مسیرها و اسم فایل‌های تاریخچه یک ماه گذشته
-           ========================================= */
         const HISTORY_URLS = [
             './data/history/',
             'https://raw.githubusercontent.com/sina132009/-gold-dashboard/main/data/history/',
@@ -485,18 +482,24 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
-        // برگرداندن اسم فایل‌ها به حالت اول (مثل GOLD_18K_IRR) تا تاریخچه لود شه
+        // دارایی‌های جدید اضافه شدند و انس طلا حذف شد
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
             { id: 'eur', symbol: 'EUR_IRR_FREE', nid: 'eur', fa: 'یورو', en: 'Euro', unitFa: 'هر یورو', unitEn: 'per EUR' },
+            { id: 'aed', symbol: 'AED_IRR', nid: 'aed', fa: 'درهم امارات', en: 'UAE Dirham', unitFa: 'هر درهم', unitEn: 'per AED' },
+            { id: 'try', symbol: 'TRY_IRR', nid: 'try', fa: 'لیر ترکیه', en: 'Turkish Lira', unitFa: 'هر لیر', unitEn: 'per TRY' },
+            { id: 'cny', symbol: 'CNY_IRR', nid: 'cny', fa: 'یوان چین', en: 'Chinese Yuan', unitFa: 'هر یوان', unitEn: 'per CNY' },
             { id: 'g18', symbol: 'GOLD_18K_IRR', nid: 'gold-18k', fa: 'طلای ۱۸ عیار', en: '18K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
             { id: 'g24', symbol: 'GOLD_24K_IRR', nid: 'gold-24k', fa: 'طلای ۲۴ عیار', en: '24K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
             { id: 'emami', symbol: 'COIN_EMAMI_IRR', nid: 'coin-emami', fa: 'سکه امامی', en: 'Emami Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'bahar', symbol: 'COIN_BAHAR_IRR', nid: 'coin-bahar-azadi', fa: 'سکه بهار آزادی', en: 'Bahar Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'half', symbol: 'COIN_HALF_IRR', nid: 'coin-half', fa: 'نیم سکه', en: 'Half Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'quarter', symbol: 'COIN_QUARTER_IRR', nid: 'coin-quarter', fa: 'ربع سکه', en: 'Quarter Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
-            { id: 'ounce', symbol: 'OUNCE', nid: 'ounce', fa: 'انس طلا', en: 'Gold Ounce', unitFa: 'هر اونس', unitEn: 'per ounce' }
+            { id: 'btc', symbol: 'BTC_USD', nid: 'bitcoin', fa: 'بیت‌کوین', en: 'Bitcoin', unitFa: 'هر بیت‌کوین', unitEn: 'per BTC', currency: 'USD' },
+            { id: 'eth', symbol: 'ETH_USD', nid: 'ethereum', fa: 'اتریوم', en: 'Ethereum', unitFa: 'هر اتریوم', unitEn: 'per ETH', currency: 'USD' },
+            { id: 'ton', symbol: 'TON_USD', nid: 'toncoin', fa: 'تون‌کوین', en: 'Toncoin', unitFa: 'هر تون', unitEn: 'per TON', currency: 'USD' },
+            { id: 'silver', symbol: 'SILVER_USD', nid: 'silver', fa: 'انس نقره', en: 'Silver', unitFa: 'هر اونس', unitEn: 'per ounce', currency: 'USD' }
         ];
 
         const words = {
@@ -568,10 +571,9 @@
 
         const INTRADAY_KEY = 'mktDashV29';
         const HOLDINGS_KEY = 'mktDashHoldingsV2';
-        // کش رو آپدیت کردم که دیتای قدیمی خراب پاک بشه و دوباره از گیت هاب دانلود کنه
-        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV33';
+        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV34';
         const FAVORITES_KEY = 'pulseFavoritesV27';
-        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV4';
+        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV5';
 
         const $ = id => document.getElementById(id);
         const t = k => words[lang][k] || k;
@@ -967,16 +969,10 @@
                         if (k.startsWith('_')) delete prices[k];
                     }
                     
-                    // چک کردن هم اسم‌های قدیمی و هم جدید برای دریافت قیمت لحظه‌ای
                     if (data.prices) {
                         for (const a of assets) {
                             if (data.prices[a.symbol] !== undefined) prices[a.id] = data.prices[a.symbol];
                             else if (data.prices[a.id] !== undefined) prices[a.id] = data.prices[a.id];
-                            else if (a.id === 'g18' && data.prices['GOLD_18K'] !== undefined) prices[a.id] = data.prices['GOLD_18K'];
-                            else if (a.id === 'g24' && data.prices['GOLD_24K'] !== undefined) prices[a.id] = data.prices['GOLD_24K'];
-                            else if (a.id === 'emami' && data.prices['COIN_FULL'] !== undefined) prices[a.id] = data.prices['COIN_FULL'];
-                            else if (a.id === 'half' && data.prices['COIN_HALF'] !== undefined) prices[a.id] = data.prices['COIN_HALF'];
-                            else if (a.id === 'quarter' && data.prices['COIN_QUARTER'] !== undefined) prices[a.id] = data.prices['COIN_QUARTER'];
                         }
                     } else {
                         for (const a of assets) {
@@ -1023,7 +1019,6 @@
                 return;
             }
             
-            // دانلود همزمان و موازی فایل‌های تاریخچه
             const promises = assets.map(async (a) => {
                 let bestPts = history[a.id] || null;
                 for (const base of HISTORY_URLS) {
@@ -1172,7 +1167,11 @@
             chartInstance.options.scales.y.ticks.color = tc;
 
             if (themeName === 'light-glass') {
-                const colorMap = { usd: '#3b82f6', usdt: '#10b981', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
+                const colorMap = { 
+                    usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', aed: '#f43f5e', try: '#eab308', cny: '#ef4444',
+                    g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', 
+                    btc: '#fbbf24', eth: '#6366f1', ton: '#0ea5e9', silver: '#94a3b8' 
+                };
                 const themeColor = colorMap[a.id] || '#3b82f6';
                 
                 const fillGradient = ctx.createLinearGradient(0, 0, 0, 190);
@@ -1385,7 +1384,11 @@
             else if (activeTheme === 'oceanic') dataset = { ...dataset, borderColor: '#64ffda', backgroundColor: 'rgba(100,255,218,0.1)' };
             else if (activeTheme === 'slate') dataset = { ...dataset, borderColor: '#b48ead', backgroundColor: 'rgba(180,142,173,0.1)' };
             else if (activeTheme === 'light-glass') {
-                const colorMap = { usd: '#3b82f6', usdt: '#10b981', g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', btc: '#fbbf24', oil: '#78716c' };
+                const colorMap = { 
+                    usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', aed: '#f43f5e', try: '#eab308', cny: '#ef4444',
+                    g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', 
+                    btc: '#fbbf24', eth: '#6366f1', ton: '#0ea5e9', silver: '#94a3b8' 
+                };
                 const c = colorMap[a.id] || '#3b82f6';
                 dataset = { ...dataset, borderColor: c, backgroundColor: c + '20' };
             }
