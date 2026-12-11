@@ -482,6 +482,7 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
+        // تون کوین حذف شد
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
@@ -497,7 +498,6 @@
             { id: 'quarter', symbol: 'COIN_QUARTER_IRR', nid: 'coin-quarter', fa: 'ربع سکه', en: 'Quarter Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'btc', symbol: 'BTC_USD', nid: 'bitcoin', fa: 'بیت‌کوین', en: 'Bitcoin', unitFa: 'هر بیت‌کوین', unitEn: 'per BTC', currency: 'USD' },
             { id: 'eth', symbol: 'ETH_USD', nid: 'ethereum', fa: 'اتریوم', en: 'Ethereum', unitFa: 'هر اتریوم', unitEn: 'per ETH', currency: 'USD' },
-            { id: 'ton', symbol: 'TON_USD', nid: 'toncoin', fa: 'تون‌کوین', en: 'Toncoin', unitFa: 'هر تون', unitEn: 'per TON', currency: 'USD' },
             { id: 'silver', symbol: 'SILVER_USD', nid: 'silver', fa: 'انس نقره', en: 'Silver', unitFa: 'هر اونس', unitEn: 'per ounce', currency: 'USD' }
         ];
 
@@ -1169,7 +1169,7 @@
                 const colorMap = { 
                     usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', aed: '#f43f5e', try: '#eab308', cny: '#ef4444',
                     g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', 
-                    btc: '#fbbf24', eth: '#6366f1', ton: '#0ea5e9', silver: '#94a3b8' 
+                    btc: '#fbbf24', eth: '#6366f1', silver: '#94a3b8' 
                 };
                 const themeColor = colorMap[a.id] || '#3b82f6';
                 
@@ -1303,7 +1303,7 @@
             chartInstance.options.scales.y.max = yMax;
             
             chartInstance.data.datasets.forEach(ds => {
-                ds.pointRadius = 0; // حذف کامل دایره‌ها
+                ds.pointRadius = 0; 
             });
             
             chartInstance.options.plugins.tooltip.callbacks.title = function(items) {
@@ -1392,7 +1392,7 @@
                 const colorMap = { 
                     usd: '#3b82f6', usdt: '#10b981', eur: '#8b5cf6', aed: '#f43f5e', try: '#eab308', cny: '#ef4444',
                     g18: '#f59e0b', g24: '#eab308', emami: '#ec4899', bahar: '#f43f5e', half: '#f97316', quarter: '#06b6d4', 
-                    btc: '#fbbf24', eth: '#6366f1', ton: '#0ea5e9', silver: '#94a3b8' 
+                    btc: '#fbbf24', eth: '#6366f1', silver: '#94a3b8' 
                 };
                 const c = colorMap[a.id] || '#3b82f6';
                 dataset = { ...dataset, borderColor: c, backgroundColor: c + '20' };
