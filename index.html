@@ -463,12 +463,14 @@
         'use strict';
 
         /* =========================================
-           اصلاح مسیرها: برگرداندن به حالت پوشه‌ای اصلی شما
+           اصلاح مسیرها و اسم فایل‌های تاریخچه یک ماه گذشته
            ========================================= */
         const HISTORY_URLS = [
             './data/history/',
             'https://raw.githubusercontent.com/sina132009/-gold-dashboard/main/data/history/',
-            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history/'
+            'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/history/',
+            'https://cdn.jsdelivr.net/gh/iran-market/iran-market.github.io@main/data/history/',
+            'https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/history/'
         ];
         
         const LATEST_PRICES_URLS = [
@@ -483,14 +485,17 @@
             'https://raw.githubusercontent.com/sina132009/sina132009.github.io/main/data/intraday.json'
         ];
 
+        // برگرداندن اسم فایل‌ها به حالت اول (مثل GOLD_18K_IRR) تا تاریخچه لود شه
         const assets = [
             { id: 'usd', symbol: 'USD_IRR_FREE', nid: 'usd', fa: 'دلار آمریکا', en: 'US Dollar', unitFa: 'هر دلار', unitEn: 'per USD' },
             { id: 'usdt', symbol: 'USDT_IRR', nid: 'tether', fa: 'تتر', en: 'Tether', unitFa: 'هر تتر', unitEn: 'per USDT' },
-            { id: 'g18', symbol: 'GOLD_18K', nid: 'gold-18k', fa: 'طلای ۱۸ عیار', en: '18K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
-            { id: 'g24', symbol: 'GOLD_24K', nid: 'gold-24k', fa: 'طلای ۲۴ عیار', en: '24K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
-            { id: 'emami', symbol: 'COIN_FULL', nid: 'coin-emami', fa: 'سکه امامی', en: 'Emami Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
-            { id: 'half', symbol: 'COIN_HALF', nid: 'coin-half', fa: 'نیم سکه', en: 'Half Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
-            { id: 'quarter', symbol: 'COIN_QUARTER', nid: 'coin-quarter', fa: 'ربع سکه', en: 'Quarter Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
+            { id: 'eur', symbol: 'EUR_IRR_FREE', nid: 'eur', fa: 'یورو', en: 'Euro', unitFa: 'هر یورو', unitEn: 'per EUR' },
+            { id: 'g18', symbol: 'GOLD_18K_IRR', nid: 'gold-18k', fa: 'طلای ۱۸ عیار', en: '18K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
+            { id: 'g24', symbol: 'GOLD_24K_IRR', nid: 'gold-24k', fa: 'طلای ۲۴ عیار', en: '24K Gold', unitFa: 'هر گرم', unitEn: 'per gram' },
+            { id: 'emami', symbol: 'COIN_EMAMI_IRR', nid: 'coin-emami', fa: 'سکه امامی', en: 'Emami Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
+            { id: 'bahar', symbol: 'COIN_BAHAR_IRR', nid: 'coin-bahar-azadi', fa: 'سکه بهار آزادی', en: 'Bahar Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
+            { id: 'half', symbol: 'COIN_HALF_IRR', nid: 'coin-half', fa: 'نیم سکه', en: 'Half Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
+            { id: 'quarter', symbol: 'COIN_QUARTER_IRR', nid: 'coin-quarter', fa: 'ربع سکه', en: 'Quarter Coin', unitFa: 'هر قطعه', unitEn: 'per coin' },
             { id: 'ounce', symbol: 'OUNCE', nid: 'ounce', fa: 'انس طلا', en: 'Gold Ounce', unitFa: 'هر اونس', unitEn: 'per ounce' }
         ];
 
@@ -563,9 +568,10 @@
 
         const INTRADAY_KEY = 'mktDashV29';
         const HOLDINGS_KEY = 'mktDashHoldingsV2';
-        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV31';
+        // کش رو آپدیت کردم که دیتای قدیمی خراب پاک بشه و دوباره از گیت هاب دانلود کنه
+        const HISTORY_CACHE_KEY = 'pulseHistoryCacheV33';
         const FAVORITES_KEY = 'pulseFavoritesV27';
-        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV3';
+        const HISTORY_CACHE_TIME_KEY = 'pulseHistoryTimeV4';
 
         const $ = id => document.getElementById(id);
         const t = k => words[lang][k] || k;
@@ -961,10 +967,16 @@
                         if (k.startsWith('_')) delete prices[k];
                     }
                     
+                    // چک کردن هم اسم‌های قدیمی و هم جدید برای دریافت قیمت لحظه‌ای
                     if (data.prices) {
                         for (const a of assets) {
                             if (data.prices[a.symbol] !== undefined) prices[a.id] = data.prices[a.symbol];
                             else if (data.prices[a.id] !== undefined) prices[a.id] = data.prices[a.id];
+                            else if (a.id === 'g18' && data.prices['GOLD_18K'] !== undefined) prices[a.id] = data.prices['GOLD_18K'];
+                            else if (a.id === 'g24' && data.prices['GOLD_24K'] !== undefined) prices[a.id] = data.prices['GOLD_24K'];
+                            else if (a.id === 'emami' && data.prices['COIN_FULL'] !== undefined) prices[a.id] = data.prices['COIN_FULL'];
+                            else if (a.id === 'half' && data.prices['COIN_HALF'] !== undefined) prices[a.id] = data.prices['COIN_HALF'];
+                            else if (a.id === 'quarter' && data.prices['COIN_QUARTER'] !== undefined) prices[a.id] = data.prices['COIN_QUARTER'];
                         }
                     } else {
                         for (const a of assets) {
@@ -1000,9 +1012,6 @@
             }
         }
 
-        /* =========================================
-           اصلاح اصلی: دانلود موازی فایل‌های تاریخچه
-           ========================================= */
         async function loadHistories() {
             clearCaches();
             const lastCacheTime = Number(localStorage.getItem(HISTORY_CACHE_TIME_KEY) || 0);
@@ -1014,13 +1023,13 @@
                 return;
             }
             
-            // دانلود همزمان همه فایل‌ها با Promise.all برای جلوگیری از معطلی 2-3 دقیقه‌ای
+            // دانلود همزمان و موازی فایل‌های تاریخچه
             const promises = assets.map(async (a) => {
                 let bestPts = history[a.id] || null;
                 for (const base of HISTORY_URLS) {
                     try {
                         const u = base + encodeURIComponent(a.symbol) + '.json';
-                        const pl = await fetchJson(u, 5000);
+                        const pl = await fetchJson(u, 8000);
                         const rows = Array.isArray(pl?.data) ? pl.data : (Array.isArray(pl) ? pl : []);
                         const pts = rows.map(r => ({
                             time: parseTime(r.t_tehran || r.t || r.timestamp || r.date),
@@ -1032,7 +1041,7 @@
                         
                         if (pts.length > 0) {
                             bestPts = pts;
-                            break; // وقتی فایل رو پیدا کرد، دیگه دنبال بقیه آدرس‌ها نمی‌گرده
+                            break;
                         }
                     } catch (e) {}
                 }
@@ -1288,7 +1297,6 @@
             chartInstance.options.scales.y.min = yMin;
             chartInstance.options.scales.y.max = yMax;
             
-            // منطق نمایش نقاط: اگر تعداد داده‌ها کم بود، نقطه‌ها رو نشون بده تا خالی نباشه
             chartInstance.data.datasets.forEach(ds => {
                 ds.pointRadius = pts.length < 50 ? 3 : 0;
                 ds.pointBackgroundColor = ds.borderColor;
