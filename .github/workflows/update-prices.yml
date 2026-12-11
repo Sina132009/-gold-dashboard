@@ -2,37 +2,37 @@ name: Auto Update Prices
 
 on:
   schedule:
-    # اجرای خودکار هر ۵ دقیقه
+    # اجرا هر 5 دقیقه یک بار (چون ریپو پابلیک است، محدودیتی ندارد)
     - cron: '*/5 * * * *'
-  workflow_dispatch: # با این گزینه می‌توانید دستی هم ربات را اجرا کنید
+  # امکان اجرای دستی از تب Actions
+  workflow_dispatch:
+
+# دادن دسترسی نوشتن برای کامیت کردن فایل‌ها
+permissions:
+  contents: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    
+
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install requests
-
-      - name: Run Script
+      - name: Run update script
         env:
           TALASANJ_API_KEY: ${{ secrets.TALASANJ_API_KEY }}
         run: python fetch_prices.py
 
-      - name: Commit and Push changes
+      - name: Commit and push changes
         run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git commit -m "Auto update prices [skip ci]" || exit 0
-          git push
+          # اگر تغییری وجود داشت، کامیت کن و پوش بده
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update prices [skip ci]" && git push)
