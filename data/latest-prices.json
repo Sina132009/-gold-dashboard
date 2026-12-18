@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:23:19Z",
+  "updated_at": "2026-12-18T00:49:47Z",
   "prices": {
     "gram18": 25063484.0,
     "gram24": 33417979.0,
@@ -11,13 +11,13 @@
     "coin_bahar": 248000000.0,
     "coin_gerami": 36000000.0,
     "USD_IRR_FREE": 288000.0,
-    "USDT_IRR": 293851.0,
-    "ounce": 3700.63,
-    "mazaneh_global": 111317917.0,
+    "USDT_IRR": 293662.0,
+    "ounce": 3689.99,
+    "mazaneh_global": 110998007.0,
     "AED_IRR": 78420.6943498979,
-    "TRY_IRR": 5612.917646629142,
-    "CNY_IRR": 42908.984828545086,
-    "EUR_IRR_FREE": 307933.45643543504,
+    "TRY_IRR": 5604.483758254718,
+    "CNY_IRR": 42901.67888570039,
+    "EUR_IRR_FREE": 308559.3065986693,
     "SILVER_USD": 30.5
   },
   "changes": {
@@ -31,8 +31,8 @@
     "coin_bahar": 0.0,
     "coin_gerami": 0.0,
     "USD_IRR_FREE": -0.03,
-    "USDT_IRR": 2.03,
-    "ounce": -0.21,
+    "USDT_IRR": 1.97,
+    "ounce": -0.49,
     "mazaneh_global": 0.0
   },
   "gram18": 25063484.0,
@@ -45,12 +45,12 @@
   "coin_bahar": 248000000.0,
   "coin_gerami": 36000000.0,
   "USD_IRR_FREE": 288000.0,
-  "USDT_IRR": 293851.0,
-  "ounce": 3700.63,
-  "mazaneh_global": 111317917.0,
+  "USDT_IRR": 293662.0,
+  "ounce": 3689.99,
+  "mazaneh_global": 110998007.0,
   "AED_IRR": 78420.6943498979,
-  "TRY_IRR": 5612.917646629142,
-  "CNY_IRR": 42908.984828545086,
-  "EUR_IRR_FREE": 307933.45643543504,
+  "TRY_IRR": 5604.483758254718,
+  "CNY_IRR": 42901.67888570039,
+  "EUR_IRR_FREE": 308559.3065986693,
   "SILVER_USD": 30.5
 }
